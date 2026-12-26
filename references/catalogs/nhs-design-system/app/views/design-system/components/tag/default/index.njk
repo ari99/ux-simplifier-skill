@@ -1,0 +1,89 @@
+{% from "tag/macro.njk" import tag %}
+{% from "tables/macro.njk" import table %}
+
+{{ table({
+  head: [
+    {
+      text: "Name of user"
+    },
+    {
+      text: "Status"
+    }
+  ],
+  rows: [
+    [
+      {
+        text: "Les Hunter"
+      },
+      {
+        html: tag({
+          text: "Inactive",
+          colour: "grey"
+        })
+      }
+    ],
+    [
+      {
+        text: "Naomi Edwards"
+      },
+      {
+        html: tag({
+          text: "Inactive",
+          colour: "grey"
+        })
+      }
+    ],
+    [
+      {
+        text: "Lyra Louth"
+      },
+      {
+        html: tag({
+          text: "Active"
+        })
+      }
+    ],
+    [
+      {
+        text: "Michelle Flynn"
+      },
+      {
+        html: tag({
+          text: "Active"
+        })
+      }
+    ],
+    [
+      {
+        text: "Brian Okello"
+      },
+      {
+        html: tag({
+          text: "Inactive",
+          colour: "grey"
+        })
+      }
+    ],
+    [
+      {
+        text: "Lisa Lenehan"
+      },
+      {
+        html: tag({
+          text: "Active"
+        })
+      }
+    ],
+    [
+      {
+        text: "Emily Snailham"
+      },
+      {
+        html: tag({
+          text: "Inactive",
+          colour: "grey"
+        })
+      }
+    ]
+  ]
+}) }}

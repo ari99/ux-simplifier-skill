@@ -26,10 +26,12 @@ For each outcome identify:
 
 Build the route-and-workflow ledger once. For each route or shared page family, capture the primary task, role, prerequisites, entry/return paths, and empty, populated, loading, failed, stale, and read-only states where relevant. Include public entry and account/workspace selection when they are part of the requested journey. Record exceptions and reuse this map throughout the pass.
 
+Identify the shared shell, navigation/label model, page families, component/style owners, and existing design authority. Where relevant feedback or recent commits are available, group recurring defects by root cause. Add ownership and meaningful consumers/variants to the same ledger; do not build a separate inventory. Read the diagnosis sections of [SYSTEMIC_UX.md](SYSTEMIC_UX.md) for recurring or template-level problems.
+
 Do not modify code yet.
 
 ## Phase 2 — Usability audit
-Locate and read the complete `evaluate` skill once, then apply its workflow and principles.
+Read [CHECKLIST.md](CHECKLIST.md) once, then apply it. Do not load `evaluate`.
 
 Evaluate as a brand-new user with no codebase or internal terminology knowledge.
 
@@ -62,12 +64,12 @@ Classify friction as:
 
 Read the applicable assessment sections of [NAVIGATION_AND_PAGE_USABILITY.md](NAVIGATION_AND_PAGE_USABILITY.md). Each finding names its location, observed evidence or hypothesis, impact, severity, and proposed correction. Distinguish code review from runtime and participant evidence. Do not score uninspected surfaces.
 
-Baseline representative known-item, exploratory, and recovery tasks. Record destination-finding separately from comprehension, completion, time, and recovery. State participant experience, role, fixtures, and sample limits; small formative rounds identify issues rather than prove population-level lift.
+Walk representative known-item, exploratory, and recovery tasks yourself. Record destination-finding separately from comprehension, completion, time, and recovery. Do not wait for participants. If participant sessions already exist, state their experience, role, fixtures, and sample limits.
 
 Prioritize structural problems above cosmetic ones, preserving patterns that already work.
 
 ## Phase 3 — Redesign user journeys
-Locate and read the complete `journey` skill once, then apply its workflow and principles.
+Use the questions below. Do not load `journey`.
 
 For each primary goal, redesign the journey from starting point to successful outcome. Ignore existing page boundaries when necessary.
 
@@ -86,7 +88,7 @@ Automate choices that do not require user judgment. Prefer sensible defaults. Do
 The main workflow should feel guided, not like unrelated features. Preserve non-secret drafts and return context when users leave to fix a prerequisite. Distinguish saving, approval, queuing, and execution; retain authoritative server checks and invalidate approvals when the approved payload changes. Return links must be safe in-app destinations and work without analytics.
 
 ## Phase 4 — Simplify information architecture
-Locate and read the complete `information-architecture-navigation` skill once, then apply its workflow and principles.
+Use the questions below and the navigation sections of [NAVIGATION_AND_PAGE_USABILITY.md](NAVIGATION_AND_PAGE_USABILITY.md). Do not load `information-architecture-navigation`.
 
 Inventory significant pages, routes, navigation items, sidebar items, tabs, settings sections, dashboards, and major modals.
 
@@ -115,7 +117,7 @@ Use the navigation and page-hierarchy sections of [NAVIGATION_AND_PAGE_USABILITY
 Review content within pages as well as routes: main question/task, current status, supporting evidence, controls, and secondary detail. Cover forms, reports, review screens, and collections, not just Home and the sidebar. Do not hide required inputs, blockers, consequences, or essential comparison information.
 
 ## Phase 5 — Design onboarding and guidance
-Locate and read the complete `onboarding-design` skill once, then apply its workflow and principles.
+Use the questions below. Do not load `onboarding-design`.
 
 Design first run from account creation to the first meaningful result.
 
@@ -138,7 +140,7 @@ Every important screen should make the likely next action obvious and show, when
 Never teach future features before they are needed. Optimize time to value.
 
 ## Phase 6 — Rewrite UX language
-Locate and read the complete `ux-writing` skill once, then apply its workflow and principles.
+Use the questions below, [CHECKLIST.md](CHECKLIST.md), and the product vocabulary. Do not load `ux-writing`.
 
 Review:
 
@@ -190,6 +192,9 @@ Identify redundant UI, steps, decisions, and destinations being consolidated or 
 
 Removal of interface complexity is a feature. Loss of product capability is not.
 
+### Shared patterns and migration
+Name the owning shell/family/component for recurring defects, the representative designs that establish its behavior, affected consumers and exceptions, and migration order. Reuse existing product/design documents; record missing decisions without creating a parallel design system. Consult [SYSTEMIC_UX.md](SYSTEMIC_UX.md) for the applicable contracts.
+
 ### Evidence and verification
 Distinguish verified issues from hypotheses. Name baseline tasks, affected page families/states, success criteria, and the behavior checks needed. If producing a milestone document, give work items dependencies and observable acceptance criteria; keep implementation status honest.
 
@@ -211,10 +216,10 @@ Where appropriate:
 
 Do not make unrelated architectural rewrites solely for UX cleanup. Keep implementation maintainable.
 
-Implement in coherent slices. Reuse shared page/form/status components and cover meaningful family variants instead of duplicating patterns. Check authorization, payload approval, state retention, and deep links when simplifying presentation. Verify focused behavior after each slice before broad checks.
+Implement the shell and representative family patterns first, then migrate consumers in coherent slices. Fix shared ownership rather than adding per-page CSS overrides. Reuse shared page/form/status components and cover meaningful family variants instead of duplicating patterns. Check authorization, payload approval, state retention, and deep links when simplifying presentation. Verify focused behavior after each slice before broad checks.
 
 ## Phase 9 — Visual design and polish
-Only after structure, workflows, information architecture, onboarding, and wording are simplified, locate and read the complete `impeccable` skill once and apply it.
+Only after structure, workflows, information architecture, onboarding, and wording are simplified, apply `DESIGN.md` and [CHECKLIST.md](CHECKLIST.md). Do not load `impeccable`.
 
 Improve:
 
@@ -223,14 +228,14 @@ Improve:
 - grouping, contrast, and alignment
 - affordances and interaction states
 - responsive behavior
-- accessibility and consistency
+- consistency
 
 Do not reintroduce unnecessary cards, sections, navigation, controls, decorative complexity, information overload, or ambiguous actions.
 
 One primary action should look primary. Secondary and rare actions should not compete.
 
 ## Phase 10 — Fresh-user walkthrough
-Reuse the `evaluate` principles loaded in Phase 2. Do not read the skill again unless its source changed.
+Reuse [CHECKLIST.md](CHECKLIST.md) from Phase 2. Do not load `evaluate`.
 
 Walk through each major journey as a first-time user.
 
@@ -245,8 +250,13 @@ At every screen verify:
 - Can another step, page, field, or decision be removed without losing capability?
 - Is feedback clear after every important action?
 
-Use the verification section of [NAVIGATION_AND_PAGE_USABILITY.md](NAVIGATION_AND_PAGE_USABILITY.md). Include keyboard-only navigation, focus recovery, screen-reader announcements, responsive/zoomed layouts, and task-state variants. Verify realistic data volume, refresh/Back, validation failure, delayed requests, and safe retry. Automated accessibility checks alone do not establish usability or conformance.
+Use the finding, comprehension, completion, and recovery parts of [NAVIGATION_AND_PAGE_USABILITY.md](NAVIGATION_AND_PAGE_USABILITY.md). Check desktop and narrow layouts, task-state variants, realistic data volume, refresh/Back, validation failure, delayed requests, and safe retry. Contrast and focus stay in the later UI gate. Do not add a separate accessibility review.
 
 Repeat baseline tasks with comparable fixtures and user experience. Report navigation, comprehension, completion, and recovery independently; disclose what was not tested. Fix newly discovered problems and rerun the affected checks.
 
-Do not stop because the application looks better. It must be substantially easier to use.
+Inspect desktop and narrow layouts in a batched round, fix the observed defects together, and confirm once; repeat affected checks only when changes or failures justify it. Cover shared consumers, selected/hover/focus states, layout stability, long content, and relevant map/chart variants.
+
+Report implementation and browser verification separately. If people have not tested the page, say so. Do not wait for that testing, and do not mark task comprehension validated by synthetic answers or source-string assertions. Do not stop merely because the application looks better; state the evidence for clearer task completion and any remaining validation gap.
+
+## Phase 11 — UI gate
+After the walkthrough, run [GATE.md](GATE.md) with [CHECKLIST.md](CHECKLIST.md) on the pages and shared patterns this pass changed or kept. Sample shared consumers when a failed check or a changed owner is shared. A changed or kept page is not done until that gate passes and the review file is saved.

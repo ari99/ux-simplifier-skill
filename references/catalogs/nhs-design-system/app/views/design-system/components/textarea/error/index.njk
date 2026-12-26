@@ -1,0 +1,13 @@
+{% from "textarea/macro.njk" import textarea %}
+
+{{ textarea({
+  label: {
+    text: "Provide a reason for continuing"
+  },
+  errorMessage: {
+    text: "Enter the clinical decision."
+  },
+  rows: "3",
+  id: "example-error",
+  name: "exampleError"
+}) }}

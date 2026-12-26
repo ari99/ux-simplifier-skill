@@ -31,7 +31,9 @@ The skill inspects an existing application, identifies its most important user o
 - explain
 - keep
 
-It then redesigns the primary journeys, simplifies navigation and page structure, improves onboarding and UX language, presents a concrete simplification plan, implements the approved direction, and performs a final fresh-user walkthrough.
+For recurring problems, it traces defects to the shared shell, navigation model, page family, component, or style owner. It establishes representative patterns and migrates their consumers, preserving capabilities and deep links instead of accumulating page-specific patches. See [systemic UX guidance](SYSTEMIC_UX.md).
+
+It then redesigns the primary journeys, simplifies navigation and page structure, improves onboarding and UX language, records a concrete working plan, implements within the requested scope, performs a final fresh-user walkthrough, and runs the UI gate on the pages and shared patterns the pass changed or kept.
 
 The detailed [navigation and page-usability reference](NAVIGATION_AND_PAGE_USABILITY.md) covers search and wayfinding, page hierarchy, forms, action states, reports, tables, workflow continuity, accessibility, and evidence limits. Validation separates finding the page from understanding it and completing the task.
 
@@ -92,7 +94,9 @@ It helps engineers:
 
 ### Design and code review
 
-Use it to catch structural UX regressions before release. Review completed work from the perspective of someone with no product or domain knowledge.
+Use the UI gate for a changed page, a keep-page pass, or an on-demand review. Use this skill when the review shows a full-product structure problem.
+
+For a full-product pass, review completed work from the perspective of someone with no product or domain knowledge.
 
 Verify:
 
@@ -104,7 +108,7 @@ Verify:
 
 ### Pre-release and usability testing
 
-Use its final fresh-user walkthrough alongside real usability testing. The skill can identify likely friction, but it does not replace evidence from actual users.
+Use the fresh-user walkthrough, then the UI gate. The agent finishes that check without waiting for a human review. If people later test the product, use those findings too.
 
 Apply it before launch to check:
 
@@ -141,32 +145,19 @@ This skill is not primarily for:
 - maximizing feature visibility
 - adding more UI to compensate for unclear structure
 
-For purely visual interface work, use `impeccable` directly.
+For a check of pages that just changed, run the UI gate in [GATE.md](GATE.md) with [CHECKLIST.md](CHECKLIST.md), unless the change is copy-only. A copy-only change skips the gate. Do not start this whole-product pass, and do not send that check to `ux-page-review`.
 
-## Dependent skills
+## Checklist and gate
 
-`ux-simplifier` explicitly reads and applies these skills during the relevant phase:
+This skill no longer loads `evaluate`, `journey`, `information-architecture-navigation`, `onboarding-design`, `ux-writing`, `impeccable`, or `ux-page-review`.
 
-- `evaluate`
-- `journey`
-- `information-architecture-navigation`
-- `onboarding-design`
-- `ux-writing`
-- `impeccable`
+It uses:
 
-If a dependency is unavailable, the workflow continues using the same principles.
+- [CHECKLIST.md](CHECKLIST.md)
+- [GATE.md](GATE.md)
+- [scripts/capture.mjs](scripts/capture.mjs)
 
-Example global dependency installations:
-
-```bash
-npx skills add https://github.com/ghaida/intent --skill evaluate -g -y
-npx skills add https://github.com/ghaida/intent --skill journey -g -y
-npx skills add https://github.com/hueyexe/frontend-agent-skills --skill information-architecture-navigation -g -y
-npx skills add https://github.com/owl-listener/designer-skills --skill onboarding-design -g -y
-npx skills add https://github.com/content-designer/ux-writing-skill --skill ux-writing -g -y
-```
-
-Install `impeccable` from its current published source if it is not already available.
+Ordinary page checks read the checklist and gate. Open the live product `DESIGN.md` or complexity budget only when a checklist row needs that rule or limit. The saved catalogs under `references/` were used once to write the checklist. Those snapshot files are not live skills.
 
 ## Install
 

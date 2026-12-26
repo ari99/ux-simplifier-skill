@@ -1,0 +1,27 @@
+---
+title: "Certificate of Originality"
+description: "The Certificate of Originality explains IBM Carbon Design System licensing, attribution requirements, and usage terms, clarifying how assets and code can be used within compliant projects."
+---
+
+## Carbon v11.x
+
+- COO record ID: 97119166
+- COO reference number: COO20220875
+- Name of IBM material (with version number): IBM Design System [Version 11, Release n/a, Modification n/a]
+- Last release date: March 31, 2022
+- Name of Product/Program manager or author of material: Scott Strubberg
+
+## Carbon v10.x
+
+- COO record ID: 95607540
+- COO reference number: COO20190204
+- Name of IBM material (with version number): IBM Design System [Version 10, Release n/a, Modification n/a]
+- Last release date: March 31, 2019
+- Name of Product/Program manager or author of material: Matt Rosno/US/IBM
+
+## Carbon v9.x
+
+- COO number of IBM material (if any): AUS720180239
+- Name of IBM material (with version number): IBM Design System [Version 9, Release n/a, Modification n/a]
+- Last release date: June 4, 2018
+- Name of Product/Program manager or author of material: Matt Rosno/US/IBM

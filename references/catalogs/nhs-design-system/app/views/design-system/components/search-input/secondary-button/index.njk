@@ -1,0 +1,15 @@
+{% from "search-input/macro.njk" import searchInput %}
+
+{{ searchInput({
+  label: {
+    text: "Search",
+    size: "s"
+  },
+  id: "example",
+  name: "example",
+  width: 10,
+  code: true,
+  button: {
+    variant: "secondary"
+  }
+}) }}

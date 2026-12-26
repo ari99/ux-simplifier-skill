@@ -1,0 +1,22 @@
+{% extends "layouts/app-layout.njk" %}
+
+{% set pageTitle = "Styles" %}
+{% set pageDescription = "Make your service look like other NHS services with these tested styles" %}
+{% set pageSection = "Design system" %}
+{% set subSection = "Styles" %}
+{% set theme = "Design" %}
+{% set hideContact = "true" %}
+
+{% block beforeContent %}
+  {% include "design-system/_breadcrumb.njk" %}
+{% endblock %}
+
+{% block bodyContent %}
+
+  <p>If you are using the <a href="https://prototype-kit.service-manual.nhs.uk">NHS.UK prototype kit</a> or have the <a href="https://github.com/nhsuk/nhsuk-frontend">NHS.UK frontend library</a> included in your build, the coded examples in the service manual do not need any additional styling.</p>
+
+  <div class="app-index-navigation nhsuk-u-display-none-from-desktop">
+    {% include "includes/_side-nav.njk" %}
+  </div>
+
+{% endblock %}

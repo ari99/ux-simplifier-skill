@@ -1,0 +1,12 @@
+{% from "error-summary/macro.njk" import errorSummary %}
+
+{{ errorSummary({
+  heading: "There is a problem",
+  description: "Describe the errors and how to correct them",
+  errorList: [
+    {
+      text: "Date of birth must be in the past",
+      href: "#example-error-1"
+    }
+  ]
+}) }}

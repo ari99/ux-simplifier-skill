@@ -1,0 +1,12 @@
+{% from "input/macro.njk" import input %}
+
+{{ input({
+  label: {
+      text: "Weight in kilograms"
+  },
+  suffix: "kg",
+  id: "weight",
+  name: "weight",
+  width: 5,
+  spellcheck: false
+}) }}

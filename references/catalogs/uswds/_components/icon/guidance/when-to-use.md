@@ -1,0 +1,3 @@
+- **Draw attention to actions.** Icons, when paired with text, grab attention and show  actions to take. Make sure each icon directly relates to any text it accompanies.
+- **Help readers find key information.** Use icons as scannable, easy-to-understand visual cues for key information, like a phone number or email address.
+- **Enhance an actionable target.** Icons make great touch or click targets. Use an icon for common actions, like opening a menu or sharing an article.

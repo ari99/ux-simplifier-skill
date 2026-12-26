@@ -1,0 +1,208 @@
+{% extends "layouts/app-layout.njk" %}
+
+{% set pageTitle = "Card" %}
+{% set pageSection = "Design system" %}
+{% set subSection = "Components" %}
+{% set pageDescription = "Use a card to visually group related content and actions to help users do what they need to more quickly." %}
+{% set theme = "Content presentation" %}
+{% set dateUpdated = "December 2026" %}
+{% set backlog_issue_id = "159" %}
+
+{% block beforeContent %}
+  {% include "design-system/components/_breadcrumb.njk" %}
+{% endblock %}
+
+{% block bodyContent %}
+
+  <h2 id="when-to-use">When to use a card</h2>
+  <p>Use a card to visually group related content and actions to help users do what they need to more quickly. You can group several cards together.</p>
+  <p>For care cards, use the <a href="/design-system/patterns/help-users-decide-when-and-where-to-get-care">pattern to help users decide when and where to get care</a>.</p>
+  <p>If you are grouping cards to create a hub page (sometimes called a landing page), use the <a href="/design-system/patterns/hub-page">hub page pattern</a>.</p>
+
+  <h2 id="when-not-to-use">When not to use a card</h2>
+  <p>Do not use a card to highlight content on a page of long form content.</p>
+  <p>Before using a card, consider using:</p>
+  <ul>
+    <li><a href="/design-system/components/details">details</a></li>
+    <li><a href="/design-system/components/expander">an expander</a></li>
+    <li><a href="/design-system/components/inset-text">inset text</a></li>
+    <li><a href="/design-system/components/tabs">tabs</a></li>
+    <li><a href="/design-system/components/warning-callout">a warning callout</a></li>
+  </ul>
+
+  <h2 id="how-to-use">How to use a card</h2>
+
+  <p>There are two types of cards:
+  <ul>
+    <li><a href="#primary-card">primary card</a></li>
+    <li><a href="#secondary-card">secondary card</a></li>
+  </ul>
+  <p>Both cards can be clickable or non-clickable.</p>
+  <p>A card can include different elements, such as:</p>
+  <ul>
+    <li>a heading</li>
+    <li>text</li>
+    <li>a link or links</li>
+  </ul>
+  <p>You can also <a href="#adding-an-image">add an image</a> or <a href="#adding-actions">add actions</a>. If you include a link, the link should mirror the heading of the page it links to.</p>
+  <p>For clickable cards, avoid wrapping the entire card in an anchor tag as this can be a difficult experience for screen reader users.</p>
+  <p>Keep the card short so it is easy to scan for relevant and actionable information.</p>
+
+  <h3 id="primary-card">Primary card</h3>
+  <p>Primary cards are more visually prominent than secondary cards.</p>
+
+  <h4 class="nhsuk-heading-s" id="primary-card-clickable">Primary card clickable</h4>
+
+  {{ designExample({
+    group: "components",
+    item: "card",
+    id: "card-example",
+    type: "primary-card-clickable"
+  }) }}
+
+  <h4 class="nhsuk-heading-s" id="primary-card-with-chevron">Primary card with chevron</h4>
+  <p>The chevron icon on this primary card makes it even more prominent.</p>
+  <p>There is only a clickable version of this card.</p>
+  <p>Read about how to use primary cards with chevrons in the <a href="/design-system/patterns/hub-page">hub page pattern</a>.</p>
+
+  {{ designExample({
+    group: "components",
+    item: "card",
+    type: "primary-card"
+  }) }}
+
+  <h4 class="nhsuk-heading-s" id="primary-card-non-clickable">Primary card non-clickable</h4>
+
+  <p>Use the non-clickable card when you are using more than 1 link.</p>
+
+  {{ designExample({
+    group: "components",
+    item: "card",
+    type: "primary-card-non-clickable"
+  }) }}
+
+  <h3 id="secondary-card">Secondary card</h3>
+  <p>The secondary card has less visual impact than the primary cards.</p>
+  <p>When used with other cards, use the secondary card to group less important content or actions.</p>
+
+  <h4 class="nhsuk-heading-s" id="secondary-card-clickable">Secondary card clickable</h4>
+
+  <p>This card is also used in the <a href="/design-system/patterns/hub-page">hub page pattern</a>.</p>
+
+  {{ designExample({
+    group: "components",
+    item: "card",
+    type: "secondary-card"
+  }) }}
+
+  <h4 class="nhsuk-heading-s" id="secondary-card-non-clickable">Secondary card non-clickable</h4>
+
+  <p>Use the non-clickable card when you have more than 1 link in the content.</p>
+
+  {{ designExample({
+    group: "components",
+    item: "card",
+    type: "secondary-card-non-clickable"
+  }) }}
+
+  <h3 id="adding-an-image">Adding an image</h3>
+  <p>Only use cards with images if you have evidence that they help your users, for example, where you can show that they motivate users.</p>
+  <p>Images in a card will be displayed above the heading and text. The image is set as a decorative image by default, with the alternative text being null.</p>
+
+  <h4 class="nhsuk-heading-s" id="image-card-clickable">Image card clickable</h4>
+
+  {{ designExample({
+    group: "components",
+    item: "card",
+    type: "with-image"
+  }) }}
+
+  <h4 class="nhsuk-heading-s" id="image-card-non-clickable">Image card non-clickable</h4>
+
+  {{ designExample({
+    group: "components",
+    item: "card",
+    type: "with-image-non-clickable"
+  }) }}
+
+  <h3 id="adding-actions">Adding actions</h3>
+  <p>You can add links for 1 or more actions to a card. They show below the heading on small screens and right-aligned on bigger screens.</p>
+  <p>Card actions cannot be used on clickable cards.</p>
+  <p>They can be used in <a href="/design-system/components/summary-list#summary-cards">summary cards</a>.</p>
+
+  {{ designExample({
+    group: "components",
+    item: "card",
+    type: "card-actions"
+  }) }}
+
+  <p>Add a short, relevant and unique card heading which identifies what the card contains. When a screen reader reads out a card action, it also reads out the card heading, making each action link unique.</p>
+  <p>Write link text that makes it clear what will happen when you click the action. Keep it short and do not add more than 3 actions.</p>
+  <p>Examples of card actions include:</p>
+  <ul>
+    <li>delete appointment</li>
+    <li>edit appointment</li>
+    <li>update issue</li>
+    <li>approve application</li>
+    <li>cancel order</li>
+  </ul>
+  <p>If the card title includes the word "appointment", for example, you may only need the words "edit" or "delete" in the link text.</p>
+  <p>If a card action cannot easily be undone or might have serious consequences, consider adding a warning or asking the user for confirmation.</p>
+
+  <h3 class="nhsuk-heading-m" id="grouping-cards">Grouping cards</h3>
+  <p>You can group multiple cards to show a collection of related topics or highlight key information and figures.</p>
+  <p>If you are grouping cards to create a hub page (sometimes called a landing page), use the <a href="/design-system/patterns/hub-page">hub page pattern</a>.</p>
+
+  <h4 class="nhsuk-heading-s" id="card-width">Card width</h4>
+  <p>We define the width of the cards using the grid system. For example, <code>nhsuk-grid-column-one-half</code> is used to make the cards half width.</p>
+
+  {{ designExample({
+    group: "components",
+    item: "card",
+    type: "group-half"
+  }) }}
+
+  <p>For thirds, use <code>nhsuk-grid-column-one-third</code>.</p>
+  {{ designExample({
+    group: "components",
+    item: "card",
+    type: "group-third"
+  }) }}
+
+  <p>When using thirds or quarters, check your content on smaller screens as the cards become narrow. Avoid adding paragraphs of text that will become hard to read.</p>
+
+  <p>For quarters, use <code>nhsuk-grid-column-one-quarter</code>.</p>
+
+  {{ designExample({
+    group: "components",
+    item: "card",
+    type: "group-quarter"
+  }) }}
+
+  <h2 id="accessibility">Accessibility</h2>
+  <h3 id="heading-level-and-size">Heading level and size</h3>
+  <p><a href="/accessibility/design#use-headings-correctly">Use headings correctly</a> to reflect the page structure. If you need to, change the default <code>h2</code> heading.</p>
+  <p>Here's an example of replacing the default <code>h2</code> heading with an <code>h3</code>.</p>
+
+  {{ designExample({
+    group: "components",
+    item: "card",
+    type: "heading-level"
+  }) }}
+  <p>You can change the size of the heading using <a href="/design-system/styles/typography#headings">heading typography styles</a>.</p>
+  <p>When using Nunjucks, you can set the size of card headings using the <code>size</code> option, for example: <code>size: "s"</code>. You can use sizes <code>xxs</code>, <code>xs</code>, <code>s</code>, <code>m</code>, <code>l</code>, <code>xl</code>.</p>
+
+  {{ designExample({
+    group: "components",
+    item: "card",
+    type: "heading-size"
+  }) }}
+
+  <h2 id="research">Research</h2>
+  <p>We have tested cards on the NHS website, summary care record and NHS login help centre. We found that they helped users:</p>
+  <ul>
+    <li>scan for relevant information</li>
+    <li>decide where to go next</li>
+  </ul>
+
+{% endblock %}

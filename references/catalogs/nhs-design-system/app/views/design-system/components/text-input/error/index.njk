@@ -1,0 +1,13 @@
+{% from "input/macro.njk" import input %}
+
+{{ input({
+  label: {
+    text: "Full name"
+  },
+  errorMessage: {
+    text: "Enter your full name"
+  },
+  id: "full-name",
+  name: "fullName",
+  width: 10
+}) }}

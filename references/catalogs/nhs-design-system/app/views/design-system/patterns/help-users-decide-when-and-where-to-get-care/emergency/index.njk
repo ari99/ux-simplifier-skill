@@ -1,0 +1,24 @@
+{% from "card/macro.njk" import card %}
+{% from "action-link/macro.njk" import actionLink %}
+
+{% set cardDescriptionHtml %}
+  <ul>
+    <li>you get sudden chest pain</li>
+    <li>you have severe difficulty breathing – you're gasping, choking or not able to get words out</li>
+    <li>you start coughing up blood</li>
+  </ul>
+
+  {{ actionLink({
+    text: "Find your nearest A&E",
+    href: "#",
+    variant: "reverse"
+  }) }}
+{% endset %}
+
+{{ card({
+  heading: "Call 999 or go to A&E now if:",
+  description: {
+    html: cardDescriptionHtml
+  },
+  variant: "emergency"
+}) }}

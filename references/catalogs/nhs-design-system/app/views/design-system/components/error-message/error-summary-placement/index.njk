@@ -1,0 +1,69 @@
+---
+previewLayout: design-example-wrapper-full
+---
+
+{% extends "layouts/design-example-wrapper-full-layout.njk" %}
+
+{% from "back-link/macro.njk" import backLink %}
+{% from "button/macro.njk" import button %}
+{% from "date-input/macro.njk" import dateInput %}
+{% from "error-summary/macro.njk" import errorSummary %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "#",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+      <form action="/form-handler" method="post" novalidate>
+
+        {{ errorSummary({
+          heading: "There is a problem",
+          errorList: [
+            {
+              text: "Date of birth must include a year",
+              href: "#dob-errors-year"
+            }
+          ]
+        }) }}
+
+        {{ dateInput({
+          fieldset: {
+            legend: {
+              heading: "What is your date of birth?",
+              size: "l"
+            }
+          },
+          hint: {
+            text: "For example, 15 3 1984"
+          },
+          errorMessage: {
+            text: "Date of birth must include a year"
+          },
+          id: "dob-errors",
+          day: {
+            width: 2,
+            value: "15"
+          },
+          month: {
+            width: 2,
+            value: "3"
+          },
+          year: {
+            width: 4,
+            error: true
+          }
+        }) }}
+
+        {{ button({
+          text: "Continue"
+        }) }}
+
+      </form>
+    </div>
+  </div>
+{% endblock %}

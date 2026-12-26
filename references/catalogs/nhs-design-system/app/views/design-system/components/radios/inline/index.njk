@@ -1,0 +1,23 @@
+{% from "radios/macro.njk" import radios %}
+
+{{ radios({
+  fieldset: {
+    legend: {
+      heading: "Are you 18 or over?",
+      size: "l"
+    }
+  },
+  idPrefix: "example-inline",
+  name: "exampleInline",
+  inline: true,
+  items: [
+    {
+      value: "yes",
+      text: "Yes"
+    },
+    {
+      value: "no",
+      text: "No"
+    }
+  ]
+}) }}

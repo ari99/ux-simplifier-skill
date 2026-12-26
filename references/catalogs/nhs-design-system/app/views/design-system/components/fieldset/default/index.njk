@@ -1,0 +1,50 @@
+{% from "fieldset/macro.njk" import fieldset %}
+{% from "input/macro.njk" import input %}
+
+{% call fieldset({
+  legend: {
+    heading: "What is your address?",
+    size: "l"
+  }
+}) %}
+
+  {{ input({
+    label: {
+      text: "Address line 1"
+    },
+    id: "address-line-1",
+    name: "addressLine1",
+    autocomplete: "address-line1"
+  }) }}
+
+  {{ input({
+    label: {
+      text: "Address line 2 (optional)"
+    },
+    id: "address-line-2",
+    name: "addressLine2",
+    autocomplete: "address-line2"
+  }) }}
+
+  {{ input({
+    label: {
+      text: "Town or city"
+    },
+    classes: "nhsuk-u-width-two-thirds",
+    id: "address-town",
+    name: "addressTown",
+    autocomplete: "address-level2"
+  }) }}
+
+  {{ input({
+    label: {
+      text: "Postcode"
+    },
+    id: "address-postcode",
+    name: "addressPostcode",
+    width: 10,
+    autocomplete: "postal-code",
+    spellcheck: false
+  }) }}
+
+{% endcall %}

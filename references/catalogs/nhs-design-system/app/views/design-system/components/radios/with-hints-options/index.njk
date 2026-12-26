@@ -1,0 +1,28 @@
+{% from "radios/macro.njk" import radios %}
+
+{{ radios({
+  fieldset: {
+    legend: {
+      heading: "Do you have a mobile phone with signal?",
+      size: "l"
+    }
+  },
+  idPrefix: "example-hints",
+  name: "exampleHints",
+  items: [
+    {
+      value: "mobile",
+      text: "Yes, I have a mobile phone with signal",
+      hint: {
+        text: "We will text you a 6 digit security code"
+      }
+    },
+    {
+      value: "landline",
+      text: "No, I want to use my landline",
+      hint: {
+        text: "We will call you to give you a 6 digit security code"
+      }
+    }
+  ]
+}) }}

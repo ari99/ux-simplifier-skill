@@ -1,0 +1,41 @@
+{% from "checkboxes/macro.njk" import checkboxes %}
+
+{{ checkboxes({
+  fieldset: {
+    legend: {
+      heading: "Do you have any of these symptoms?",
+      size: "l"
+    }
+  },
+  hint: {
+    text: "Select all the symptoms you have"
+  },
+  idPrefix: "symptoms",
+  name: "symptoms",
+  items: [
+    {
+      value: "sorethroat",
+      text: "Sore throat",
+      behaviourGroup: "symptoms-list"
+    },
+    {
+      value: "runnynose",
+      text: "Runny nose",
+      behaviourGroup: "symptoms-list"
+    },
+    {
+      value: "muscleorjointpain",
+      text: "Muscle or joint pain",
+      behaviourGroup: "symptoms-list"
+    },
+    {
+      divider: "or"
+    },
+    {
+      value: "none",
+      text: "No, I do not have any of these symptoms",
+      behaviour: "exclusive",
+      behaviourGroup: "symptoms-list"
+    }
+  ]
+}) }}

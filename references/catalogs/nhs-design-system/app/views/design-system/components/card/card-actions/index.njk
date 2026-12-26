@@ -1,0 +1,29 @@
+{% from "card/macro.njk" import card %}
+
+{% set cardDescriptionHtml %}
+  <p><strong>SenderID</strong>: NHS Blood Test</p>
+  <p>((firstName)) ((lastName)), you are due for your NHS blood test. Book your appointment or find out more at <a href="#">http://www.nhs.uk/service-name-invite</a></p>
+{% endset %}
+
+{{ card({
+  heading: {
+    text: "Template: Appointment invitation 1",
+    size: "m"
+  },
+  actions: {
+    items: [
+      {
+        text: "Edit",
+        href: "#"
+      },
+      {
+        text: "Delete",
+        href: "#"
+      }
+    ]
+  },
+  description: {
+    html: cardDescriptionHtml
+  },
+  clickable: false
+}) }}

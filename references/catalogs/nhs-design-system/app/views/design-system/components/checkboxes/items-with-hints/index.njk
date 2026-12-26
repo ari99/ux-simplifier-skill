@@ -1,0 +1,36 @@
+{% from "checkboxes/macro.njk" import checkboxes %}
+
+{{ checkboxes({
+  fieldset: {
+    legend: {
+      heading: "What medical conditions do you have?",
+      size: "l"
+    }
+  },
+  hint: {
+    text: "Select 1 or more"
+  },
+  idPrefix: "nationality",
+  name: "nationality",
+  items: [
+    {
+      value: "alzheimers",
+      text: "Alzheimer's disease or dementia"
+    },
+    {
+      value: "asthma",
+      text: "Asthma"
+    },
+    {
+      value: "cancer",
+      text: "Cancer"
+    },
+    {
+      value: "diabetes",
+      text: "Diabetes",
+      hint: {
+        text: "including type 1, type 2, and gestational diabetes"
+      }
+    }
+  ]
+}) }}

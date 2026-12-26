@@ -1,0 +1,48 @@
+---
+previewLayout: design-example-wrapper-full
+---
+
+{% extends "layouts/design-example-wrapper-full-layout.njk" %}
+
+{% from "button/macro.njk" import button %}
+{% from "hint/macro.njk" import hint %}
+{% from "fieldset/macro.njk" import fieldset %}
+{% from "radios/macro.njk" import radios %}
+
+{% set dummyNhsNumber = "999 123 4567" %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+
+      {{ radios({
+        fieldset: {
+          legend: {
+            heading: "Do you know your NHS number?",
+            size: "l"
+          }
+        },
+        hint: {
+          html: 'This is a 10 digit number (like <span class="nhsuk-u-nowrap">' ~ dummyNhsNumber ~ '</span>) that you can find on an NHS letter, prescription or in the NHS App'
+        },
+        idPrefix: "example-hints",
+        name: "example-hints",
+        items: [
+          {
+            value: "yes",
+            text: "Yes, I know my NHS number"
+          },
+          {
+            value: "no",
+            text: "No, I do not know my NHS number"
+          },
+          {
+            value: "not sure",
+            text: "I'm not sure"
+          }
+        ]
+      }) }}
+
+    </div>
+  </div>
+{% endblock %}

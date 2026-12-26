@@ -1,0 +1,25 @@
+{% from "card/macro.njk" import card %}
+{% from "action-link/macro.njk" import actionLink %}
+
+{% set cardDescriptionHtml %}
+  <p>You've been exposed to very cold temperatures and:</p>
+  <ul>
+    <li>have hard, frozen skin</li>
+    <li>have swelling and loss of feeling in the affected area</li>
+    <li>have blisters filled with blood or a clear or milky fluid</li>
+    <li>you're constantly shivering, have slurred speech, slow breathing and are tired and confused</li>
+  </ul>
+  {{ actionLink({
+    text: "Find your nearest A&E",
+    href: "#",
+    variant: "reverse"
+  }) }}
+{% endset %}
+
+{{ card({
+  heading: "Call 999 or go to A&E if:",
+  description: {
+    html: cardDescriptionHtml
+  },
+  variant: "emergency"
+}) }}

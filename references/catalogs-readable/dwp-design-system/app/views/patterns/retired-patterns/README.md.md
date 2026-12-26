@@ -1,0 +1,4 @@
+# Retired patterns
+
+Patterns and components are retired when they are no longer needed: usually when there is a pattern in the GOV.UK Design System that meets the same need.
+Consent to cookies

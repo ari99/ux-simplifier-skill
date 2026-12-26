@@ -1,0 +1,12 @@
+{% from "input/macro.njk" import input %}
+
+{{ input({
+  label: {
+      text: "Cost in pounds"
+  },
+  prefix: "£",
+  id: "cost-pounds",
+  name: "costPounds",
+  width: 5,
+  spellcheck: false
+}) }}

@@ -1,0 +1,17 @@
+{% from "input/macro.njk" import input %}
+
+{{ input({
+  label: {
+    heading: "What is your account number?",
+    size: "l"
+  },
+  hint: {
+    text: "Must be between 6 and 8 digits long"
+  },
+  id: "account-number",
+  name: "accountNumber",
+  width: 10,
+  code: true,
+  inputmode: "numeric",
+  spellcheck: false
+}) }}

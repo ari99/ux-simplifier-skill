@@ -1,0 +1,20 @@
+{% set inclusiveContentNav = [
+  { title: "Age", url: "/content/inclusive-content/age" },
+  { title: "Disabilities and conditions", url: "/content/inclusive-content/disabilities-and-conditions" },
+  { title: "Ethnicity, religion and nationality", url: "/content/inclusive-content/ethnicity-religion-and-nationality" },
+  { title: "Sex, gender and sexualithy", url: "/content/inclusive-content/sex-gender-and-sexuality" },
+  { title: "Skin symptoms", url: "/content/inclusive-content/skin-symptoms" }
+] %}
+
+{% for item in inclusiveContentNav %}
+  {% set inclusiveContentNav = (inclusiveContentNav.splice(loop.index0, 1, {
+    text: item.title,
+    href: item.url,
+    current: item.title == pageTitle
+  }), inclusiveContentNav) %}
+{% endfor %}
+
+{{ contentsList({
+  classes: "app-contents-list nhsuk-u-display-none-from-desktop",
+  items: inclusiveContentNav
+}) }}

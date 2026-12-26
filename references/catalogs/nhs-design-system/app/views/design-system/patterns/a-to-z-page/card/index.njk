@@ -1,0 +1,99 @@
+{% from "card/macro.njk" import card %}
+{% from "icon.njk" import nhsukIcon %}
+
+{% block content %}
+  <div id="nhsuk-nav-a-z">
+    {% set cardADescriptionHtml %}
+      <ul class="nhsuk-list nhsuk-list--border">
+        <li><a href="/conditions/abdominal-aortic-aneurysm/">AAA, see Abdominal aortic aneurysm</a></li>
+        <li><a href="/conditions/abdominal-aortic-aneurysm/">Abdominal aortic aneurysm</a></li>
+        <li><a href="/conditions/abscess/">Abscess</a></li>
+      </ul>
+    {% endset %}
+
+    {{ card({
+      heading: "A",
+      description: {
+        html: cardADescriptionHtml
+      },
+      variant: "feature",
+      classes: "nhsuk-u-margin-bottom-4"
+    }) }}
+
+    <div class="nhsuk-back-to-top">
+      <a class="nhsuk-back-to-top__link" href="#nhsuk-nav-a-z">
+        {{ nhsukIcon("arrow-up") | trim | indent(8) -}}
+        Back to top
+      </a>
+    </div>
+
+    {% set cardBDescriptionHtml %}
+      <ul class="nhsuk-list nhsuk-list--border">
+        <li>There are currently no conditions listed</li>
+      </ul>
+    {% endset %}
+
+    {{ card({
+      heading: "B",
+      description: {
+        html: cardBDescriptionHtml
+      },
+      variant: "feature",
+      classes: "nhsuk-u-margin-bottom-4"
+    }) }}
+
+    <div class="nhsuk-back-to-top">
+      <a class="nhsuk-back-to-top__link" href="#nhsuk-nav-a-z">
+        {{ nhsukIcon("arrow-up") | trim | indent(8) -}}
+        Back to top
+      </a>
+    </div>
+
+    {% set cardCDescriptionHtml %}
+      <ul class="nhsuk-list nhsuk-list--border">
+        <li><a href="/conditions/chest-pain/">Chest pain</a></li>
+        <li><a href="/conditions/cold-sores/">Cold sore</a></li>
+      </ul>
+    {% endset %}
+
+    {{ card({
+      heading: "C",
+      description: {
+        html: cardCDescriptionHtml
+      },
+      variant: "feature",
+      classes: "nhsuk-u-margin-bottom-4"
+    }) }}
+
+    <div class="nhsuk-back-to-top">
+      <a class="nhsuk-back-to-top__link" href="#nhsuk-nav-a-z">
+        {{ nhsukIcon("arrow-up") | trim | indent(8) -}}
+        Back to top
+      </a>
+    </div>
+
+    {% set cardDDescriptionHtml %}
+      <ul class="nhsuk-list nhsuk-list--border">
+        <li><a href="/conditions/dandruff/">Dandruff</a></li>
+        <li><a href="/conditions/dementia/">Dementia</a></li>
+        <li><a href="/conditions/toothache/">Dental pain</a></li>
+      </ul>
+    {% endset %}
+
+    {{ card({
+      heading: "D",
+      description: {
+        html: cardDDescriptionHtml
+      },
+      variant: "feature",
+      classes: "nhsuk-u-margin-bottom-4"
+    }) }}
+
+    <div class="nhsuk-back-to-top">
+      <a class="nhsuk-back-to-top__link" href="#nhsuk-nav-a-z">
+        {{ nhsukIcon("arrow-up") | trim | indent(8) -}}
+        Back to top
+      </a>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,151 @@
+{% from "summary-list/macro.njk" import summaryList %}
+
+{{ summaryList({
+  lastRowBorder: false,
+  card: {
+    heading: {
+      text: "Karen Francis",
+      size: "m"
+    },
+    actions: {
+      items: [
+        {
+          text: "Cancel",
+          href: "#"
+        },
+        {
+          text: "Reschedule",
+          href: "#"
+        }
+      ]
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Name"
+      },
+      value: {
+        text: "Karen Francis"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Change",
+            visuallyHiddenText: "name"
+          }
+        ]
+      }
+    },
+    {
+      key: {
+        text: "Appointment date"
+      },
+      value: {
+        text: "15 March 2027"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Change",
+            visuallyHiddenText: "date of birth"
+          }
+        ]
+      }
+    },
+    {
+      key: {
+        text: "Contact details"
+      },
+      value: {
+        html: "<p>07700 900362</p><p>karen.francis@example.com</p>"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Change",
+            visuallyHiddenText: "contact details"
+          }
+        ]
+      }
+    }
+  ]
+}) }}
+
+{{ summaryList({
+  lastRowBorder: false,
+  card: {
+    heading: {
+      text: "Dwayne Harvey",
+      size: "m"
+    },
+    actions: {
+      items: [
+        {
+          text: "Cancel",
+          href: "#"
+        },
+        {
+          text: "Reschedule",
+          href: "#"
+        }
+      ]
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Name"
+      },
+      value: {
+        text: "Dwayne Harvey"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Change",
+            visuallyHiddenText: "name"
+          }
+        ]
+      }
+    },
+    {
+      key: {
+        text: "Appointment date"
+      },
+      value: {
+        text: "15 March 2027"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Change",
+            visuallyHiddenText: "date of birth"
+          }
+        ]
+      }
+    },
+    {
+      key: {
+        text: "Contact details"
+      },
+      value: {
+        html: "<p>07964 850567</p><p>dwayne.harvey@example.com</p>"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Change",
+            visuallyHiddenText: "contact details"
+          }
+        ]
+      }
+    }
+  ]
+}) }}

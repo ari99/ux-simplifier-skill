@@ -1,0 +1,28 @@
+{% from "fieldset/macro.njk" import fieldset %}
+
+{{ fieldset({
+  legend: {
+    heading: "Legend size large",
+    size: "l"
+  }
+}) }}
+
+{{ fieldset({
+  legend: {
+    text: "Legend size medium",
+    size: "m"
+  }
+}) }}
+
+{{ fieldset({
+  legend: {
+    text: "Legend size small",
+    size: "s"
+  }
+}) }}
+
+{{ fieldset({
+  legend: {
+    text: "Legend default"
+  }
+}) }}

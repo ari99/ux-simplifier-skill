@@ -1,0 +1,1 @@
+This is example content which would exceed 70-80 characters per line, if used within a full width column. The .nhsuk-u-reading-width override class will apply a maximum width and limit the number of characters per line.

@@ -1,0 +1,34 @@
+{% from "radios/macro.njk" import radios %}
+{% from "fieldset/macro.njk" import fieldset %}
+{% from "hint/macro.njk" import hint %}
+
+{{ radios({
+  fieldset: {
+    legend: {
+      heading: "Have you had all the vaccinations you're eligible for in the UK?",
+      size: "l"
+    }
+  },
+  hint: {
+    text: "You would have got these vaccinations at school, from your GP surgery or another healthcare provider"
+  },
+  idPrefix: "example-hints",
+  name: "exampleHints",
+  items: [
+    {
+      value: "yes",
+      text: "Yes"
+    },
+    {
+      value: "no",
+      text: "No"
+    },
+    {
+      divider: "or"
+    },
+    {
+      value: "unknown",
+      text: "I do not know"
+    }
+  ]
+}) }}

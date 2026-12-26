@@ -2,6 +2,8 @@
 
 Use the relevant sections during audit, information architecture, implementation, and verification. These are decision criteria, not requirements to add every pattern. Reuse working components and record where a recommendation is a hypothesis pending task validation.
 
+For recurring template, shell, chart/map, or CSS problems, also use [SYSTEMIC_UX.md](SYSTEMIC_UX.md). Fix the shared owner and verify its consumers rather than repeating local corrections.
+
 ## Navigation and wayfinding
 
 - Identify the top tasks, users' vocabulary, and likely entry points before choosing a hierarchy. Give destinations distinct, predictable labels; reserve verbs for actions and use familiar nouns for objects/places where they fit better.

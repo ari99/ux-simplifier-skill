@@ -1,0 +1,14 @@
+{% from "button/macro.njk" import button %}
+
+<div class="nhsuk-button-group nhsuk-button-group--small">
+  {{ button({
+    text: "Update results",
+    small: true
+  }) }}
+
+  {{ button({
+    text: "Clear filters",
+    small: true,
+    variant: "secondary"
+  }) }}
+</div>

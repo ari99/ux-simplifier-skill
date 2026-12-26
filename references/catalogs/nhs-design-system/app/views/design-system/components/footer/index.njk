@@ -1,0 +1,65 @@
+{% extends "layouts/app-layout.njk" %}
+
+{% set pageTitle = "Footer" %}
+{% set pageSection = "Design system" %}
+{% set subSection = "Components" %}
+{% set pageDescription = "Use the footer to show users they are on an NHS service and to help them find links they expect at the bottom of our pages." %}
+{% set theme = "Navigation" %}
+{% set dateUpdated = "June 2026" %}
+{% set backlog_issue_id = "15" %}
+
+{% block beforeContent %}
+  {% include "design-system/components/_breadcrumb.njk" %}
+{% endblock %}
+
+{% block bodyContent %}
+
+  {{ designExample({
+    group: "components",
+    item: "footer",
+    type: "default"
+  }) }}
+
+  <h2 id="when-to-use-the-footer">When to use the footer</h2>
+  <p>Use the footer at the bottom of every page of your website or service but not on a mobile app.</p>
+
+  <h2 id="how-to-use-the-footer">How to use the footer</h2>
+  <h3 id="footer-with-key-links">Footer with key links only</h3>
+
+  {{ designExample({
+    group: "components",
+    item: "footer",
+    type: "default",
+    titleSuffix: "second"
+  }) }}
+
+  <p>Add links to policies and other meta information about your service, such as:
+  <ul>
+    <li>accessibility</li>
+    <li>contact details</li>
+    <li>cookies</li>
+    <li>privacy policy</li>
+    <li>terms and conditions</li>
+  </ul>
+
+  <p>Keep links to a minimum, especially in a transactional journey. Too many links can distract users. Link to specific policies for the transaction, if appropriate.</p>
+  <p>If your total number of links is less than 7, arrange them horizontally in lines.</p>
+  <p>If you include links to "help" pages in a footer, make sure to place those links consistently in the footer content. Also make sure that "help" links always work in a similar way across each page.</p>
+
+  <h3 id="footer-with-navigation-links">Footer with navigation links</h3>
+  <p>If your users need lots of footer links to help them navigate a complex information architecture, include navigation links and arrange the links in columns.</p>
+  <p>The navigation links give users another route to the most visited content on the site. They act as a safety net for users who have not found content through the main navigation.</p>
+  <p>There is a line below the columns to separate them from the meta information, for example the copyright notice.</p>
+
+      {{ designExample({
+    group: "components",
+    item: "footer",
+    type: "columns"
+  }) }}
+
+  <h3 id="copyright">Copyright</h3>
+  <p>Your copyright statement must reflect the ownership of your website or service. The <a href="https://www.nhs.uk/">NHS website</a> is (c) Crown copyright but the NHS generally does not have Crown status. The service manual footer, for example, says (c) NHS England.</p>
+  <p>Include a reference to the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence</a> if your organisation or service encourages people to reuse and adapt its information under the licence.</p>
+  <p>Contact your legal team for advice.</p>
+
+{% endblock %}

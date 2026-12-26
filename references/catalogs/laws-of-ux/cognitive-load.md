@@ -1,0 +1,64 @@
+# Source
+
+https://lawsofux.com/cognitive-load/
+
+- English
+- Español
+- Francais
+- عربي
+- فارسی
+Cognitive Load is a psychology concept closely related to Miller’s Law .
+
+## Takeaways
+
+- When the amount of information coming in exceeds the space we have available, we struggle mentally to keep up — tasks become more difficult, details are missed, and we begin to feel overwhelmed.
+- Intrinsic cognitive load refers to the effort required by users to carry around information relevant to their goal, absorb new information and keep track of their goals.
+- Extraneous cognitive load refers to the mental processing that takes up resources but doesn't help users understand the content of an interface (e.g. distracting or unnecessary design elements).
+
+## Origins
+
+Cognitive load theory was developed in the late 1980s  by John Sweller out of a study of problem solving and was in many ways an expansion on the information processing theories of George Miller. Sweller argued that instructional design can be used to reduce cognitive load in learners, culminating in his 1988 publication of “Cognitive Load Theory, Learning Difficulty, and Instructional Design”. Researchers later on developed a way to measure perceived mental effort which is indicative of cognitive load.
+
+Source
+
+## Further Reading
+
+### What Is Cognitive Load? [Video]
+
+Maddie Brown | Nielsen Norman Group
+
+### Ease Cognitive Overload in UX Design
+
+Mailchimp
+
+### Minimize Cognitive Load to Maximize Usability
+
+Kathryn Whitenton | Nielsen Norman Group
+
+### Design Principles for Reducing Cognitive Load
+
+Jon Yablonski | Laws of UX
+
+### Reducing Cognitive Overload For A Better User Experience
+
+Danny Halarewich | Smashing Magazine
+
+Buy Large Format Poster
+
+Download free poster
+
+## Related
+
+## Chunking
+
+A process by which individual pieces of an information set are broken down and then grouped together in a meaningful whole.
+
+## Working Memory
+
+A cognitive system that temporarily holds and manipulates information needed to complete tasks.
+
+## Miller’s Law
+
+The average person can only keep 7 (plus or minus 2) items in their working memory.
+
+### Doherty Threshold

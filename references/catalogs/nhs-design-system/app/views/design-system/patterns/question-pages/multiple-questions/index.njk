@@ -1,0 +1,79 @@
+---
+previewLayout: design-example-wrapper-full
+---
+
+{% extends "layouts/design-example-wrapper-full-layout.njk" %}
+
+{% from "back-link/macro.njk" import backLink %}
+{% from "button/macro.njk" import button %}
+{% from "input/macro.njk" import input %}
+
+{% set mainClasses = "nhsuk-main-wrapper--s" %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "#",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+      <h1 class="nhsuk-heading-l">
+        Your details
+      </h1>
+      <p>You've told us you are the carer. We need your details.</p>
+
+      <form action="/form-handler" method="post" novalidate>
+
+        {{ input({
+          label: {
+            text: "First name",
+            size: "s"
+          },
+          id: "example",
+          name: "example"
+        }) }}
+
+        {{ input({
+          label: {
+            text: "Last name",
+            size: "s"
+          },
+          id: "example1",
+          name: "example1"
+        }) }}
+
+        {{ input({
+          label: {
+            text: "Relationship to the person being registered",
+            size: "s"
+          },
+          hint: {
+            text: "For example, a family member or friend"
+          },
+          id: "example2",
+          name: "example2"
+        }) }}
+
+        {{ input({
+          label: {
+            text: "Contact phone number",
+            size: "s"
+          },
+          id: "example3",
+          name: "example3",
+          width: 20,
+          type: "tel",
+          autocomplete: "tel"
+        }) }}
+
+        {{ button({
+          text: "Continue"
+        }) }}
+
+      </form>
+    </div>
+  </div>
+{% endblock %}

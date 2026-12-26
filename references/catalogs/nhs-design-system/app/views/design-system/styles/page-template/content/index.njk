@@ -1,0 +1,140 @@
+---
+previewLayout: design-example-wrapper-blank
+---
+
+{% extends "template.njk" %}
+
+{% from "breadcrumb/macro.njk" import breadcrumb %}
+{% from "header/macro.njk" import header %}
+{% from "footer/macro.njk" import footer %}
+
+{% block head %}
+  <link rel="stylesheet" href="{{ getAssetPath("stylesheets/nhsuk-frontend.min.css") }}">
+  <link rel="stylesheet" href="{{ getAssetPath("stylesheets/preview.scss") }}">
+{% endblock %}
+
+{% block pageTitle -%}
+  Content page template
+{%- endblock %}
+
+{% block header %}
+  {{ header({
+    navigation: {
+      items: [
+        {
+          text: "Health A to Z",
+          href: "#"
+        },
+        {
+          text: "Live Well",
+          href: "#"
+        },
+        {
+          text: "Care and support",
+          href: "#"
+        },
+        {
+          text: "Pregnancy",
+          href: "#"
+        },
+        {
+          text: "NHS services",
+          href: "#"
+        }
+      ]
+    }
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ breadcrumb({
+    items: [
+      {
+        href: "#",
+        text: "Level one"
+      },
+      {
+        href: "#",
+        text: "Level two"
+      },
+      {
+        href: "#",
+        text: "Level three"
+      }
+    ]
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+      <h1 class="nhsuk-heading-xl">
+        Content page template
+      </h1>
+    </div>
+  </div>
+{% endblock %}
+
+{% block footer %}
+  {{ footer({
+    navigation: [
+      {
+        items: [
+          {
+            href: "#",
+            text: "Home"
+          },
+          {
+            href: "#",
+            text: "Health A to Z"
+          },
+          {
+            href: "#",
+            text: "NHS services"
+          }
+        ]
+      },
+      {
+        items: [
+          {
+            href: "#",
+            text: "NHS App"
+          },
+          {
+            href: "#",
+            text: "Find my NHS number"
+          },
+          {
+            href: "#",
+            text: "View your test results"
+          }
+        ]
+      },
+      {
+        items: [
+          {
+            href: "#",
+            text: "Accessibility statement"
+          },
+          {
+            href: "#",
+            text: "Our policies"
+          },
+          {
+            href: "#",
+            text: "Cookies"
+          }
+        ]
+      }
+    ],
+    columns: 3
+  }) }}
+{% endblock %}
+
+{% block bodyEnd %}
+  <script src="{{ getAssetPath("javascripts/nhsuk-frontend.min.js") }}" type="module"></script>
+  <script type="module">
+    import { initAll } from '{{ getAssetPath("javascripts/nhsuk-frontend.min.js") }}'
+    initAll()
+  </script>
+{% endblock %}

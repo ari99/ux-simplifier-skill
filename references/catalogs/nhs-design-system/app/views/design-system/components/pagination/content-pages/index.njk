@@ -1,0 +1,12 @@
+{% from "pagination/macro.njk" import pagination %}
+
+{{ pagination({
+  previous: {
+    label: "Treatments",
+    href: "#"
+  },
+  next: {
+    label: "Symptoms",
+    href: "#"
+  }
+}) }}

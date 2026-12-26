@@ -1,0 +1,24 @@
+{% from "date-input/macro.njk" import dateInput %}
+
+{{ dateInput({
+  fieldset: {
+    legend: {
+      heading: "When was your appointment?",
+      size: "l"
+    }
+  },
+  hint: {
+    text: "For example, ((dateLastMonth))"
+  },
+  id: "appointment-date",
+  namePrefix: "appointmentDate",
+  day: {
+    width: 2
+  },
+  month: {
+    width: 2
+  },
+  year: {
+    width: 4
+  }
+}) }}

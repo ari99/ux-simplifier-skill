@@ -1,0 +1,92 @@
+{% from "tag/macro.njk" import tag %}
+{% from "tables/macro.njk" import table %}
+
+{{ table({
+  head: [
+    {
+      text: "Application"
+    },
+    {
+      text: "Status"
+    }
+  ],
+  rows: [
+    [
+      {
+        text: "Leo Cashin"
+      },
+      {
+        html: tag({
+          text: "Urgent",
+          colour: "red"
+        })
+      }
+    ],
+    [
+      {
+        text: "Amy Louth"
+      },
+      {
+        html: tag({
+          text: "New",
+          colour: "blue"
+        })
+      }
+    ],
+    [
+      {
+        text: "Barbara Angel"
+      },
+      {
+        html: tag({
+          text: "New",
+          colour: "blue"
+        })
+      }
+    ],
+    [
+      {
+        text: "Annette Armstrong"
+      },
+      {
+        html: tag({
+          text: "New",
+          colour: "blue"
+        })
+      }
+    ],
+    [
+      {
+        text: "Vishal Gurudutt"
+      },
+      {
+        html: tag({
+          text: "New",
+          colour: "blue"
+        })
+      }
+    ],
+    [
+      {
+        text: "Rachel Preece"
+      },
+      {
+        html: tag({
+          text: "Finished",
+          colour: "green"
+        })
+      }
+    ],
+    [
+      {
+        text: "Tom Hunter"
+      },
+      {
+        html: tag({
+          text: "Waiting on",
+          colour: "yellow"
+        })
+      }
+    ]
+  ]
+}) }}

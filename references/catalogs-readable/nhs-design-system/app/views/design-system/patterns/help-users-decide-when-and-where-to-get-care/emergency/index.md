@@ -1,0 +1,3 @@
+- you get sudden chest pain
+- you have severe difficulty breathing – you're gasping, choking or not able to get words out
+- you start coughing up blood

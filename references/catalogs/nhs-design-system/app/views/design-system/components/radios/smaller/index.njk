@@ -1,0 +1,23 @@
+{% from "radios/macro.njk" import radios %}
+
+{{ radios({
+  fieldset: {
+    legend: {
+      heading: "Filter",
+      size: "m"
+    }
+  },
+  idPrefix: "filter",
+  name: "filter",
+  small: true,
+  items: [
+    {
+      value: "monthly",
+      text: "Monthly"
+    },
+    {
+      value: "yearly",
+      text: "Yearly"
+    }
+  ]
+}) }}

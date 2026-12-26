@@ -1,0 +1,213 @@
+{% extends "layouts/app-layout.njk" %}
+
+{% set pageTitle = "Header" %}
+{% set pageSection = "Design system" %}
+{% set subSection = "Components" %}
+{% set pageDescription = "Use the appropriate header at the top of every page to show users they are on an NHS service and help them get started in finding what they need." %}
+{% set theme = "Navigation" %}
+{% set dateUpdated = "June 2026" %}
+{% set backlog_issue_id = "16" %}
+
+{% block beforeContent %}
+  {% include "design-system/components/_breadcrumb.njk" %}
+{% endblock %}
+
+{% block bodyContent %}
+
+  {{ designExample({
+    group: "components",
+    item: "header",
+    type: "default",
+    showJavaScriptToggle: true
+  }) }}
+
+  <p>The standard NHS header is made up of 4 elements:</p>
+  <ul class="nhsuk-list nhsuk-list--bullet">
+    <li><a href="#nhs-logo-and-service-name">the NHS logo and service name</a></li>
+    <li><a href="#search-bar">a search bar</a></li>
+    <li><a href="#navigation">navigation</a></li>
+    <li><a href="#logged-in-account-information-and-links">logged-in account information and links</a></li>
+  </ul>
+  <p>This page also covers:</p>
+    <ul class="nhsuk-list nhsuk-list--bullet">
+    <li><a href="#inline-account-search">inline account or search</a></li>
+    <li><a href="#organisational-header">organisational headers</a> and information about organisational logos</li>
+  </ul>
+
+  <h2 id="when-to-use-the-standard-header">When to use the standard header</h2>
+  <p>Use the standard NHS header if your service is a national NHS service in England.</p>
+
+  <h2 id="when-not-to-use-the-standard-header">When not to use the standard header</h2>
+  <p>Do not use the NHS logo alone if your service is a local NHS service. Use the <a href="#organisational-header">organisational header</a> instead.</p>
+  <p>For information about supplier and partnership branding, see the <a href="https://www.england.nhs.uk/nhsidentity/">NHS identity guidelines</a>.</p>
+
+  <h2 id="how-to-use-the-standard-header">How to use the standard header</h2>
+  <p>The standard header is made up of 4 elements:</p>
+  <ul class="nhsuk-list nhsuk-list--bullet">
+    <li>the NHS logo which may be accompanied by the service name</li>
+    <li>a search bar</li>
+    <li>navigation, with exposed links and a drop-down "More" button</li>
+    <li>account information and links</li>
+  </ul>
+  <p>The elements you include depend on the nature of your service and your users' needs.</p>
+  <p>For example, transactional services (like <a href="https://www.nhs.uk/nhs-services/online-services/find-nhs-number/">Find your NHS number, on the NHS website</a>) do not usually include navigation and search, just the logo and service name. This is less distracting for users in a transactional journey.</p>
+
+  <p>If you add a link to a "help" page in your service's header, you must position it consistently in the header and always link to the same place.</p>
+
+  <h3 id="nhs-logo-and-service-name">NHS logo and service name</h3>
+  <p>The NHS logo must always be used. Add a service name to distinguish your service from the main NHS website at <a href="https://www.nhs.uk">www.nhs.uk</a>.</p>
+
+  {{ designExample({
+    group: "components",
+    item: "header",
+    type: "logo-service-name"
+  }) }}
+
+  <h3 id="search-bar">Search bar</h3>
+  <p>The header can include a search bar.</p>
+  <p>If your content or service is on the main NHS website and you need help with search, <a href="/service-manual-team">the service manual team</a> can put you in touch with the team that manages their search functionality.</p>
+  <p>If your service is not part of the main NHS website, you will have to arrange your own search functionality, if you need it.</p>
+
+  {{ designExample({
+    group: "components",
+    item: "header",
+    type: "search"
+  }) }}
+
+  <h3 id="navigation">Navigation</h3>
+  <p>Help users find what they need quickly by providing consistent navigation.</p>
+  <p>If your service is a linear end-to-end journey, you probably do not need navigation links. You can use the <a href="/design-system/patterns/complete-multiple-tasks">Complete multiple tasks pattern</a>.</p>
+  <p>Place links to your most important top-level sections first. When there is not enough space to show all links, they will be moved into the "More" drop-down list.</p>
+  <p>You can highlight the section the user is currently in.</p>
+
+  {{ designExample({
+    group: "components",
+    item: "header",
+    type: "navigation",
+    showJavaScriptToggle: true
+  }) }}
+
+  <h3 id="logged-in-account-information-and-links">Logged-in account information and links</h3>
+  <p>The header can include account information and links for logged-in users.</p>
+
+  {{ designExample({
+    group: "components",
+    item: "header",
+    type: "account-basic"
+  }) }}
+
+  <h4 id="when-to-use-it">When to use it</h4>
+  <p>Use the logged-in header for services where users have an account. The header can display a "log out" link and other account-related information and links.</p>
+
+  <h4 id="how-to-use-it">How to use it</h4>
+  <p>Account information and links can be used with the other header features, for example service name and search. However, keep the number of items in the header to a minimum.</p>
+  <p>When allowing users to log in to your service, make sure you have a visible service name, so that they know which system they are logging in to.</p>
+
+  <h4 id="using-account-information-and-links">Using account information and links</h4>
+  <p>You can add multiple items to the account information and links section, such as the logged-in user's name and role. Items can be links or just plain text information.</p>
+  <p>Keep the number of links to a minimum. If you have more than 3 account links, consider combining functions and putting them on a separate page. For example, an account settings page could include actions like change name, change role and reset password. Test with users so you know which combination of items best meets their needs.</p>
+  <p>If you use a "log out" link, put it last in the list, showing top right on desktop screens and last on small screens. If you put log out and other account actions on a separate page, show the "log out" link last.</p>
+
+  <h4 id="user-information">User information</h4>
+  <p>Consider whether you need to show the user information about the account they have logged in to. This may depend on whether they:</p>
+  <ul class="nhsuk-list nhsuk-list--bullet">
+    <li>share a computer</li>
+    <li>have multiple accounts or roles</li>
+  </ul>
+  <p>When showing the user their account, you can highlight this with the profile icon (on the <a href="/design-system/styles/icons">icons page</a>). Only show the icon next to 1 item. Test with users how best to display the user's account information, for example whether to show their full name or their email address.</p>
+
+  <h4 id="header-with-complex-account-information-and-links">Header with complex account information and links</h4>
+  <p>This example shows account information and multiple links, with a service name and navigation.</p>
+
+  {{ designExample({
+    group: "components",
+    item: "header",
+    type: "account-complex",
+    showJavaScriptToggle: true
+  }) }}
+
+  <h3 id="inline-account-search">Inline account or search</h3>
+  <p>To keep account links or the search bar inline with the logo and service name on small screens, add the <code>inline: true</code> Nunjucks option. For HTML add the <code>nhsuk-header--inline</code> class to the table.</p>
+
+  <h4 id="inline-account-links">Inline account links</h4>
+  {{ designExample({
+    group: "components",
+    classes: "app-design-example--m",
+    item: "header",
+    type: "account-inline"
+  }) }}
+
+  <h4 id="inline-search">Inline search</h4>
+  {{ designExample({
+    group: "components",
+    classes: "app-design-example--m",
+    item: "header",
+    type: "search-inline"
+  }) }}
+
+  <h2 id="organisational-header">Organisational header</h2>
+  <p>Use the organisational header if your organisation or service is a regional or local NHS service, such as an NHS trust.</p>
+  <p>All NHS websites need to have an nhs.uk domain. See <a href="https://digital.nhs.uk/services/networking-addressing">Network addressing (NHS England)</a>.</p>
+  <p>There are 3 variants of the organisational header:</p>
+  <ul>
+    <li>blue header</li>
+    <li>white header</li>
+    <li>white header with blue navigation</li>
+  </ul>
+
+  <h3 id="blue-header">Blue header</h3>
+
+  {{ designExample({
+    group: "components",
+    item: "header",
+    type: "organisational",
+    showJavaScriptToggle: true
+  }) }}
+
+  <h3 id="white-header">White header</h3>
+
+  {{ designExample({
+    group: "components",
+    item: "header",
+    type: "organisational-white",
+    showJavaScriptToggle: true
+  }) }}
+
+  <h3 id="white-header-with-blue-navigation">White header with blue navigation</h3>
+
+  {{ designExample({
+    group: "components",
+    item: "header",
+    type: "organisational-white-with-blue-navigation",
+    showJavaScriptToggle: true
+  }) }}
+
+  <p>You must have a Frutiger font licence to use an NHS organisational logo. Find out about <a href="/design-system/styles/use-frutiger-font">using the Frutiger font</a>, including registering for a free licence.</p>
+
+  <h3 id="organisational-logos">Organisational logos</h3>
+  <p>Read more about creating NHS <a href="https://www.england.nhs.uk/nhsidentity/identity-guidelines/organisational-logos/">organisational logos in the NHS England identity guidelines</a>.</p>
+  <p>The organisational logo is an SVG (scalable vector graphic) and you can change the organisation name and descriptor in the code. Longer organisation names should be split onto 2 lines.</p>
+  <p>You can also use a static asset, such as a PNG file.</p>
+
+  {% call code() %}
+    {% filter highlight("html") %}
+      <a class="nhsuk-header__service-logo" href="/">
+        <img class="nhsuk-header__organisation-logo" src="/assets/logo.png" width="280" alt="Anyplace Anytown Anywhere NHS Foundation Trust homepage">
+      </a>
+    {% endfilter %}
+  {% endcall %}
+
+  <h2 id="progressive-enhancement">Progressive enhancement</h2>
+  <p>The header component <a href="/accessibility/how-to-make-digital-services-accessible#use-progressive-enhancement">uses progressive enhancement</a> and requires JavaScript for enhanced functionality.</p>
+  <p>When JavaScript is not available, users will not see the drop-down "More" button. Navigation links will be wrapped onto multiple lines.</p>
+
+  {{ designExample({
+    group: "components",
+    item: "header",
+    type: "without-javascript",
+    javascript: false,
+    showJavaScriptToggle: true,
+    showCode: false
+  }) }}
+
+{% endblock %}

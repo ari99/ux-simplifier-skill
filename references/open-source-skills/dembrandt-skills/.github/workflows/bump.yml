@@ -1,0 +1,37 @@
+name: bump
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Bump when skills changed since the last version change
+        run: |
+          last=$(git log -1 --format=%H -G'"version"' -- package.json)
+          git diff --quiet "$last" HEAD -- skills && exit 0
+          subject=$(git log -1 --format=%s)
+          npm ci
+          npm version patch --no-git-tag-version
+          npm test
+          version=$(node -p "require('./package.json').version")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Plugin users get: $subject" -m "Version $version. Claude Code refreshes a plugin only when its version changes."
+          git push origin HEAD:main

@@ -1,0 +1,54 @@
+{% from "tables/macro.njk" import table %}
+
+{{ table({
+  caption: "Prescription prepayment certificate (PPC) charges",
+  firstCellIsHeader: true,
+  head: [
+    {
+      text: "Item"
+    },
+    {
+      text: "Current charge",
+      format: "numeric"
+    },
+    {
+      text: "New charge",
+      format: "numeric"
+    }
+  ],
+  rows: [
+    [
+      {
+        text: "3-month"
+      },
+      {
+        text: "£31.25"
+      },
+      {
+        text: "£32.05"
+      }
+    ],
+    [
+      {
+        text: "12-month"
+      },
+      {
+        text: "£111.60"
+      },
+      {
+        text: "£114.50"
+      }
+    ],
+    [
+      {
+        text: "HRT"
+      },
+      {
+        text: "£19.30"
+      },
+      {
+        text: "£19.80"
+      }
+    ]
+  ]
+}) }}

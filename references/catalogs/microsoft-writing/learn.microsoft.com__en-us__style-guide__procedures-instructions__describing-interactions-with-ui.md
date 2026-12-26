@@ -1,0 +1,33 @@
+---
+title: Describing interactions with the UI - Microsoft Style Guide | Microsoft Learn
+description: Describes how to refer to various interactions with the UI and provides a table that outlines various verbs to use and examples of how to use them in content.
+canonicalUrl: https://learn.microsoft.com/en-us/style-guide/procedures-instructions/describing-interactions-with-ui
+updated_at: 2026-11-02T19:07:00.0000000Z
+platformId: c49f5d8e-ff83-1773-80e2-89457c1f461b
+---
+
+# Describing interactions with the UI - Microsoft Style Guide
+
+Customers interact with products by using various input methods: keyboard, mouse, touch, voice, and more. So use generic verbs that work with any input method. Don't use input-specific verbs, such as *click* or *swipe*. Instead, use the verbs listed here.
+
+## Examples
+
+| **Verb** | **Use for** | **Examples** |
+| --- | --- | --- |
+| **Open** | - Apps and programs.<br>- Panes.<br>- File Explorer.<br>- Files and folders.<br>- Shortcut menus.<br>- Websites and webpages, when necessary to match the UI. Otherwise, use *go to*.<br><br>Don't use for commands and menus. | - Open Photos.<br>- Open the Reader app.<br>- Select **Users + groups** to open the pane.<br>- Open the *Filename* file.<br>- To open the document in Outline view, select **View** &gt; **Outline**.<br>- In *WindowName*, open the shortcut menu for *ItemName*. |
+| **Close** | - Apps and programs.<br>- Panes.<br>- Dialog boxes.<br>- Files and folders.<br>- Notifications and alerts.<br>- Tabs.<br>- The action that a program or app takes when it encounters a problem and can't continue. (Don't confuse with *stop responding*.) | - Close the Alarms app.<br>- Close Excel.<br>- Close the pane.<br>- Close the **Users + groups** pane.<br>- Save and close the document.<br>- Closing Excel also closes all open worksheets. |
+| **Leave** | Websites and webpages. | Select **Submit** to complete the survey and leave this page. |
+| **Go to** | - Opening a menu.<br>- Going to a tab or another particular place in the UI.<br>- Going to a website or webpage.<br><br>It's OK to use *On the****XXX****tab* if the instruction is brief and continues immediately. | - Go to Search ![](media/describing-interactions-with-ui/721771267.png) , enter the word **settings**, and then select **Settings**.<br>- Go to **File**, and then select **Close**.<br>- On the ribbon, go to the **Design** tab.<br>- Go to the **Deploy** tab. In the **Configuration** list …<br>- On the **Deploy** tab, in the **Configuration** list …<br>- Go to Example.com to register. |
+| **Select** | Instructing the customer to select a specific item, including:<br>- Selecting an option, such as a button.<br>- Selecting a checkbox.<br>- Selecting a value from a list box.<br>- Selecting link text to go to a link.<br>- Selecting an item on a menu or shortcut menu.<br>- Selecting an item from a gallery.<br>- Selecting keys and keyboard shortcuts. (Document keyboard shortcuts only if they're the most likely way the customer will accomplish a task or as an alternative input method, usually in a separate keyboard shortcuts article.) | - Select the **Modify** button.<br>- For **Alignment**, select **Left**.<br>- Select the text, open the shortcut menu, and then select **Font**.<br>- Select **Open in new tab**.<br>- Select the **LinkName** link.<br>- Select **F5**.<br>- Select **Shift+Enter**.<br>- Select **Ctrl+Alt+Delete**. |
+| **Select and hold, select and hold (or right-click)** | Pressing and holding an element in the UI. It's OK to use *right-click* with *select and hold* when the instruction isn't specific to touch devices. | - To flag a message that you want to deal with later, select and hold it, and then select **Set flag**.<br>- Select and hold (or right-click) the Windows taskbar, and then select **Cascade windows**.<br>- Select and hold (or right-click) the **Start**![](media/describing-interactions-with-ui/967781121.png) button, and then select **Device Manager**. |
+| **&gt;** | Separating sequential steps.Use this approach only when there's a clear and obvious path through the UI and the selection method is the same for each step. For example, don't mix things that require opening, selecting, and choosing.Don't use bold on the greater-than symbol. Include a space before and after the symbol. | Select **Accounts** &gt; **Other accounts** &gt; **Add an account**. |
+| **Clear** | Clearing the selection from a checkbox. | Clear the **Header row** checkbox. |
+| **Choose** | Choosing an option, based on the customer's preference or desired outcome.Selecting something that begins with the word **Select**, to avoid a repeated word. | - On the **Font** tab, choose the effects that you want.<br>- Choose **Select users**. |
+| **Switch, turn on, turn off** | Turning a toggle key or toggle switch on or off. | - Use the **Caps lock** key to switch from typing capital letters to typing lowercase letters.<br>- To switch between Normal, Outline, and Slide Sorter views, use the buttons on the **View** tab.<br>- To make text and apps easier to see, turn on the toggle under **Turn on high contrast**.<br>- To keep all applied filters, turn on the **Pass all filters** toggle. |
+| **Enter** | Instructing the customer to type or otherwise insert a value, or to type or select a value in a combo box. | - In the search box, enter…<br>- In the **Tab stop position** box, enter the location where you want to set the new tab.<br>- In the **Deployment script name** box, enter a name for this script. |
+| **Move, drag** | Moving anything from one place to another by dragging, cutting and pasting, or another method. Use for tiles and any open window (including apps, dialog boxes, files, and panes).Use *move through* to describe moving around on a page, moving through screens or pages in an app, or moving up, down, right, and left in a UI. | - Drag the *Filename* file to the *Foldername* folder.<br>- Move the tile to the new section.<br>- Drag the Snipping Tool out of the way, if necessary, and then select the area that you want to capture.<br>- If the **Apply Styles** task pane is in your way, just move it. |
+| **Zoom, zoom in, zoom out** | Changing the magnification of the screen or window. | - Zoom in to see more details on the map.<br>- Zoom out to see a larger geographic area on the map.<br>- Zoom in or out to see more or less detail. |
+
+### See also
+
+- [Formatting text in instructions](formatting-text-in-instructions)

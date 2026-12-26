@@ -1,0 +1,17 @@
+{% from "card/macro.njk" import card %}
+
+{% set cardDescriptionHtml %}
+  <ul>
+    <li>you're not sure it's chickenpox</li>
+    <li>you're breastfeeding and have chickenpox symptoms</li>
+  </ul>
+  <p>Contact the GP surgery before you go in and tell the receptionist you think it might be chickenpox.</p>
+{% endset %}
+
+{{ card({
+  heading: "See a GP if:",
+  description: {
+    html: cardDescriptionHtml
+  },
+  variant: "non-urgent"
+}) }}
