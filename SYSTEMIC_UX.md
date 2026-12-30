@@ -44,7 +44,7 @@ Keep one current ledger, not parallel inventories. Add shared owner, consumers/v
 
 Start with the smallest representative set that exercises materially different behavior. Establish the shell and family patterns there, then migrate all in-scope consumers in coherent batches. Do not declare a whole-product pass complete after the exemplars.
 
-A pattern owns composition and behavior, not only colors:
+Use [PAGE_COMPOSITION.md](PAGE_COMPOSITION.md) to design the reading order, layout, interaction and responsive behavior of each family. The following contracts describe the content to support.
 
 | Family | Reusable contract |
 |---|---|
@@ -67,7 +67,7 @@ Reuse existing primitives and introduce composition components only for actual r
 
 ## Content and task composition
 
-When a user repeatedly asks to shorten or split pages, inspect the work being combined before changing copy. Results, setup, creation, delivery, and history may be independent peer jobs. Separate those jobs using the existing tab/section pattern; keep prerequisites, blockers, approval consequences, and the evidence needed for the current decision visible. Do not turn every heading into a tab or hide every report section. The initial report view must answer its main question.
+Inspect the work being combined on every in-scope page before changing copy. Results, setup, creation, delivery, and history may be independent peer jobs. Separate those jobs using the existing tab/section pattern; keep prerequisites, blockers, approval consequences, and the evidence needed for the current decision visible. Do not turn every heading into a tab or hide every report section. The initial report view must answer its main question.
 
 A provider selector can focus independent connection forms; a table or side-by-side view may be necessary for comparisons. Preserve inputs and drafts across selection, old heading/form anchors, shared URLs, keyboard focus, Back, and reload. After migration, inspect every new panel for actual visible content: obsolete disclosure CSS can hide a section even when its source and tests look correct.
 

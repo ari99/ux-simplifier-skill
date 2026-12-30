@@ -1,6 +1,6 @@
 ---
 name: ux-simplifier
-description: Completes full-product UX simplification by improving user journeys, navigation, onboarding, forms, actions, terminology, and UX copy before visual polish. Use when workflows are unclear, users feel lost, there are too many pages or choices, first-time users cannot identify what to do next, or repeated page fixes reveal problems in the shared shell, navigation, or page templates.
+description: Use only when the user specifically asks for ux-simplifier or a full-product UX simplification. Completes it by improving user journeys, navigation, page composition, onboarding, forms, actions, terminology and visual hierarchy. Never start it automatically.
 ---
 
 # UX Simplifier
@@ -62,12 +62,16 @@ You may remove, merge, hide, or redirect UI only when the same capability remain
 
 Never remove a real feature or change business behavior without explicit user approval. Present potential capability removal separately as an optional product decision and continue with a capability-preserving simplification.
 
+## Page design
+
+Read [PAGE_COMPOSITION.md](PAGE_COMPOSITION.md) once before assessing or designing pages. Use it to plan the reading order and layout from the user's task, compose every region and critique the result. Apply it even when the user has supplied no examples of what is wrong. An approved template establishes a starting point. Inspect how the actual content fits it.
+
 ## Evidence and task outcomes
 Separate finding the destination from understanding the page, completing its task, and recognizing the result. A cleaner sidebar or fewer clicks does not establish usability improvement.
 
 Use a shared route-and-workflow ledger with page families, primary tasks, roles, prerequisites, and meaningful states. Convert repeated user corrections from relevant chats and commits into acceptance criteria for every affected page family. In a full-product pass, read each distinct page's rendered content and meaningful peer views; a route smoke test or shared-header check cannot close its page-design review. Preserve working patterns before proposing replacements. Distinguish source-review hypotheses, browser observations, participant findings, and measured outcomes; never invent user failures, whole-product scores, or improvement percentages.
 
-For navigation, page design, and behavioral verification, consult the applicable sections of [NAVIGATION_AND_PAGE_USABILITY.md](NAVIGATION_AND_PAGE_USABILITY.md) during Phases 2–4, 8, and 10. It covers search and wayfinding, page hierarchy, forms, action feedback, reports, collections, continuity, and research limits. Read only the sections needed for the current task. Phase 11 uses [GATE.md](GATE.md) and [CHECKLIST.md](CHECKLIST.md), not a separate accessibility review.
+For navigation, page design, and behavioral verification, consult the applicable sections of [NAVIGATION_AND_PAGE_USABILITY.md](NAVIGATION_AND_PAGE_USABILITY.md) during Phases 2–4, 8, and 10. It covers search and wayfinding, page hierarchy, forms, action feedback, reports, collections, continuity, and research limits. Read only the sections needed for the current task. Phase 11 applies the composition guide through [GATE.md](GATE.md) and [CHECKLIST.md](CHECKLIST.md).
 
 ## System-first simplification
 When feedback repeats across pages or a broad cleanup is requested, fix the owning pattern instead of accumulating screenshot-specific patches. Read [SYSTEMIC_UX.md](SYSTEMIC_UX.md) during diagnosis and implementation. It covers shell/navigation contracts, complete page families, migration, chart and map clarity, stable interaction states, CSS ownership, and honest verification.
@@ -88,7 +92,7 @@ Minimize repeated context without skipping work:
 - if delegation helps, partition non-overlapping scopes and request compact structured findings
 - never have multiple workers inspect the same files
 - do not paste skill text, raw searches, full files, or long audit prose into chat
-- group repetitive pages and findings
+- group repeated findings and identical instances while retaining distinct page judgments
 - maintain one compact working brief containing journeys, major friction, page decisions, capability mapping, and implementation order
 - implement coherent slices and run focused checks before broad verification
 - report decisions and outcomes, not an exploration transcript
@@ -96,14 +100,16 @@ Minimize repeated context without skipping work:
 Spend tokens resolving uncertainty and implementing improvements, not repeatedly describing the product.
 
 ## Checklist and gate
-Do not load `evaluate`, `journey`, `information-architecture-navigation`, `onboarding-design`, `ux-writing`, `impeccable`, or `ux-page-review`.
+For a requested visual redesign or full-page design improvement, apply the installed Impeccable design guidance to each in-scope page during design and implementation. Include the [UI gate’s state inventory](GATE.md#state-inventory) in the route ledger before design. Reuse it and the screenshots for verification. Keep workflow-only simplification and ordinary checks focused on the local references below.
+
+Do not load `evaluate`, `journey`, `information-architecture-navigation`, `onboarding-design`, `ux-writing`, or `ux-page-review` as additional checks.
 
 Use these local files instead:
 
 - [CHECKLIST.md](CHECKLIST.md) for the page and shared-pattern rules
 - [GATE.md](GATE.md) for the pass/fail browser check
 
-Read [CHECKLIST.md](CHECKLIST.md) during the audit and reuse it later. Read [GATE.md](GATE.md) when running the UI gate. Do not open the saved catalogs on ordinary work. The catalogs were used once to write the checklist. Snapshot files under `references/` are not live skills.
+Read [CHECKLIST.md](CHECKLIST.md) during the audit and reuse it later. Read [GATE.md](GATE.md) when running the UI gate. Do not open the saved catalogs on ordinary work. Use the catalogs only when maintaining the live references. Snapshot files under `references/` are not live skills.
 
 This skill remains the full-product reorganization job. Ordinary UI edits use the gate, not this skill.
 
@@ -120,7 +126,7 @@ Detailed instructions are in [UX_PHASES.md](UX_PHASES.md). Do not read the whole
 6. **Rewrite UX language** — make purpose, actions, and consequences explicit.
 7. **Create the working plan** — compact decisions and capability mapping; do not stop unless approval is genuinely required.
 8. **Implement** — make the prioritized changes while preserving functionality.
-9. **Polish visually** — use `DESIGN.md` and the checklist only after structural simplification.
+9. **Refine the rendered design** — compare the result with the intended composition and the live design system. Rework weak structure where needed.
 10. **Fresh-user walkthrough** — reuse the checklist; fix remaining friction.
 11. **UI gate** — run [GATE.md](GATE.md) on the pages and shared patterns this pass changed or kept. A changed or kept page is not done until that gate passes.
 
@@ -141,9 +147,9 @@ Before reporting completion:
 3. Apply the checklist at each required phase. Reading the checklist without applying it does not count.
 4. Consume every delegated audit or review result before finalizing the working brief or implementation. Do not send the final response while scoped subagents are still running or before incorporating their findings.
 5. Revisit the ledger after implementation for newly exposed routes, states, permissions, and recovery paths.
-6. Verify every changed surface and top-level journey. For pages sharing one implementation, verify the shared behavior plus one representative per meaningful variant.
+6. Verify every changed surface and top-level journey. Sample repeated instances for shared behavior only. Inspect the entire rendered content of each distinct page requested, including its meaningful secondary views.
 7. Perform the fresh-user walkthrough across public entry, account creation, onboarding, first value, repeat use, settings, permissions, errors, empty states, and recovery.
-8. Run the UI gate before calling a changed or kept page done, including shared patterns those pages use, unless the change is copy-only. Do not wait for a human review or sign-off.
+8. Run the UI gate as part of this requested pass, including kept pages in the requested scope. Do not wait for a human review or sign-off.
 9. Run appropriate type, lint, unit, integration, and browser checks; fix regressions before completion. Verify finding, comprehension, task completion, and recovery separately. A missing participant study does not block completion.
 10. In the final response, state ledger coverage and unresolved blockers. Never call the pass complete when only prioritized or representative surfaces were implemented.
 
@@ -160,7 +166,7 @@ The pass may end incomplete only when the user pauses or narrows it, an irrevers
 8. Prefer defaults and automation to unnecessary questions.
 9. Do not expose implementation concepts unnecessarily.
 10. Buttons describe outcomes.
-11. Forms explain their purpose.
+11. Forms make their purpose and scope clear through labels, grouping and concise help where needed.
 12. Empty states tell users what to do.
 13. Every workflow has an obvious completion state.
 14. Every successful action makes the next step clear.
@@ -177,7 +183,7 @@ The pass may end incomplete only when the user pauses or narrows it, an irrevers
 25. Do not claim full completion without a closed route-and-workflow ledger.
 
 ## After the pass
-After this pass, later UI work uses the UI gate in [GATE.md](GATE.md), including shared consumers, unless the change is copy-only. Do not send that work to `ux-page-review`. Repeated failures across unrelated families, duplicate product concepts, or competing shell/navigation systems warrant another systemic pass; do not keep patching each page or restart a whole-product audit for a bounded component fix.
+Use [GATE.md](GATE.md) later only when the user asks for a review or recheck, including shared consumers where relevant. Do not send that work to `ux-page-review`. Repeated failures across unrelated families, duplicate product concepts, or competing shell/navigation systems warrant another systemic pass; do not keep patching each page or restart a whole-product audit for a bounded component fix.
 
 Do not add pages or navigation that exist only to orient (hub pages that only list sub-pages, duplicate summaries, banners repeated on every page) unless a demonstrated task needs them.
 

@@ -145,19 +145,20 @@ This skill is not primarily for:
 - maximizing feature visibility
 - adding more UI to compensate for unclear structure
 
-For a check of pages that just changed, run the UI gate in [GATE.md](GATE.md) with [CHECKLIST.md](CHECKLIST.md), unless the change is copy-only. A copy-only change skips the gate. Do not start this whole-product pass, and do not send that check to `ux-page-review`.
+Use [GATE.md](GATE.md) only for visual reviews or rechecks the user asks for. Do not start this whole-product pass, and do not send that check to `ux-page-review`.
 
 ## Checklist and gate
 
-This skill no longer loads `evaluate`, `journey`, `information-architecture-navigation`, `onboarding-design`, `ux-writing`, `impeccable`, or `ux-page-review`.
+Use Impeccable during requested visual redesigns and full-page improvements. The local guide covers page composition from the initial audit through visual verification.
 
-It uses:
+### Live references and tools
 
+- [PAGE_COMPOSITION.md](PAGE_COMPOSITION.md)
 - [CHECKLIST.md](CHECKLIST.md)
 - [GATE.md](GATE.md)
 - [scripts/capture.mjs](scripts/capture.mjs)
 
-Ordinary page checks read the checklist and gate. Open the live product `DESIGN.md` or complexity budget only when a checklist row needs that rule or limit. The saved catalogs under `references/` were used once to write the checklist. Those snapshot files are not live skills.
+Ordinary page checks use the composition guide, checklist and gate. Use the live product guidance for design decisions and the complexity budget for specific limits. The saved catalogs under `references/` inform the live guidance. Those snapshot files are not live skills.
 
 ## Install
 

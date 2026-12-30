@@ -33,7 +33,7 @@ Do not modify code yet.
 ## Phase 2 — Usability audit
 Read [CHECKLIST.md](CHECKLIST.md) once, then apply it. Do not load `evaluate`.
 
-Evaluate as a brand-new user with no codebase or internal terminology knowledge.
+Evaluate as a brand-new user with no codebase or internal terminology knowledge. Apply [PAGE_COMPOSITION.md](PAGE_COMPOSITION.md) before consulting automated scores. Compare intended and actual attention, section order and action scope. Diagnose weak regions even on pages with working controls.
 
 For every major workflow ask:
 
@@ -176,7 +176,7 @@ Show `CURRENT → PROPOSED`.
 ### Page decisions
 For meaningful pages show `PAGE → KEEP / MERGE / MOVE / HIDE / DELETE` with a short reason.
 
-Group repetitive pages instead of repeating identical reasoning.
+For each distinct page, add the intended reading order, the layout that supports it and how it adapts at narrow widths to the same notes. Reuse a family decision where it fits and identify content-specific exceptions. Keeping a route leaves the quality of its contents open for assessment.
 
 ### Biggest confusion
 Rank only the highest-impact structural problems.
@@ -203,6 +203,8 @@ Continue directly into implementation.
 ## Phase 8 — Implement
 Work systematically through the prioritized plan while preserving all product capabilities.
 
+Use the page plan and [composition guide](PAGE_COMPOSITION.md) to arrange the actual content. For visual redesigns and full-page improvements, apply Impeccable during design and implementation as directed in SKILL.md.
+
 Where appropriate:
 
 - merge pages and redirect redundant routes
@@ -219,7 +221,7 @@ Do not make unrelated architectural rewrites solely for UX cleanup. Keep impleme
 Implement the shell and representative family patterns first, then migrate consumers in coherent slices. Fix shared ownership rather than adding per-page CSS overrides. Reuse shared page/form/status components and cover meaningful family variants instead of duplicating patterns. Check authorization, payload approval, state retention, and deep links when simplifying presentation. Verify focused behavior after each slice before broad checks.
 
 ## Phase 9 — Visual design and polish
-Only after structure, workflows, information architecture, onboarding, and wording are simplified, apply `DESIGN.md` and [CHECKLIST.md](CHECKLIST.md). Do not load `impeccable`.
+Compare the rendered pages with the intended order using the [render critique](PAGE_COMPOSITION.md#4-critique-the-render-independently), live `DESIGN.md` and [CHECKLIST.md](CHECKLIST.md). Reuse the Impeccable guidance for visual design work. Revisit grouping or layout if styling alone cannot solve the issue.
 
 Improve:
 
@@ -232,7 +234,7 @@ Improve:
 
 Do not reintroduce unnecessary cards, sections, navigation, controls, decorative complexity, information overload, or ambiguous actions.
 
-One primary action should look primary. Secondary and rare actions should not compete.
+Make the main answer, object or action visually dominant within its context. Preserve read-only views without manufacturing an action.
 
 ## Phase 10 — Fresh-user walkthrough
 Reuse [CHECKLIST.md](CHECKLIST.md) from Phase 2. Do not load `evaluate`.
@@ -242,7 +244,7 @@ Walk through each major journey as a first-time user.
 At every screen verify:
 
 - Is the purpose immediately understandable?
-- Is there an obvious next step and one primary action?
+- Can I identify the answer or the next meaningful action without reading every paragraph?
 - Is progress visible?
 - Are labels understandable without internal knowledge?
 - Does every requested input have a reason?

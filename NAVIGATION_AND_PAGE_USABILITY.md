@@ -18,6 +18,8 @@ For recurring template, shell, chart/map, or CSS problems, also use [SYSTEMIC_UX
 
 ## Page hierarchy and disclosure
 
+Use [PAGE_COMPOSITION.md](PAGE_COMPOSITION.md) to turn these decisions into a layout and evaluate the rendered page. Apply the relevant task sections below for behavior and recovery.
+
 - Classify pages by the job they support: overview, setup/form, collection, report, or review/action. State the main task or question, current state, relevant prerequisites, and likely next step before technical or optional detail.
 - Use meaningful headings and concise, scannable text. Prefer explicit purpose and action labels over tooltips that explain an otherwise opaque interface.
 - Give actions a clear priority within their context. A read-only report may need a clear question, answer, and drill-down rather than a manufactured primary button. Do not turn every useful section into an equal-weight card.

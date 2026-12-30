@@ -5,7 +5,7 @@ Use this pack to improve the UI gate and the automatic UI process. Read local fi
 ## How to use this pack
 
 1. Start with `product/`. Those are Launch Operator rules.
-2. Ordinary page checks use [`../CHECKLIST.md`](../CHECKLIST.md) and [`../GATE.md`](../GATE.md) only.
+2. Ordinary page checks use [the live composition guide](../PAGE_COMPOSITION.md), [the checklist](../CHECKLIST.md) and [the gate](../GATE.md).
 3. Read the other `local-skills/` folders only when rewriting the checklist or gate.
 4. Pull rules from the official catalogs below. Prefer markdown catalogs over live websites.
 5. Use open-source skills as summaries, not as the source of truth.

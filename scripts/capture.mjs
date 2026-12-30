@@ -7,22 +7,28 @@
 //   node capture.mjs --route / --route /workspaces/<id>/dashboard \
 //     [--base http://localhost:3000] [--api http://localhost:3001] \
 //     [--login owner@local.test:Seed-Local-Atlas-2026!] \
-//     [--views customer,staff] [--no-tabs] [--state "Empty form errors=form button[type=submit]"] \
+//     [--views customer,staff] [--tabs] [--inventory] [--state "Empty form errors=form button[type=submit]"] \
 //     [--flow "Pick then confirm=main .plan-card -> main .confirm-open"] \
 //     [--out docs/ui/review/artifacts/<date>] [--click "<css selector>"] \
 //     [--widths 375,1440] [--schemes light,dark] [--axe node_modules/axe-core/axe.min.js]
+// With multiple routes, use --state-for "/route::name=selector",
+// --flow-for "/route::name=step1 -> step2", and --click-for "/route::selector".
 //
-// Views: signed-in runs capture the customer view by default. Add --views customer,staff
-// when staff pages or hidden navigation changed. Signed-out runs use the "public" view.
+// Views: signed-in runs capture the customer view by default. Add --views staff
+// when a hidden staff page is itself the change, or when the user asked to cover
+// staff pages. Do not add staff view for a customer-page change that also touched
+// a hidden file. Signed-out runs use the "public" view.
 // The account's original Show hidden pages setting is restored at the end.
 //
 // Theme: ordinary runs capture the light theme. Add --schemes light,dark for a CSS or
 // theme change.
 //
-// States: after the first load, extra tabs in <main> are clicked and captured once, at the
-// widest size and first scheme (turn off with --no-tabs). Each --state "<name>=<css selector>"
-// reloads the page, clicks the selector and captures the result (open a dialog, submit an
-// empty form to show errors). Never pass a selector for payment, launch, send or delete buttons.
+// States: --tabs or --inventory captures extra enabled tabs in <main> once, at the
+// widest size and first scheme. --no-tabs disables them. Locked or disabled tabs are skipped.
+// Each --state "<name>=<css selector>" reloads the page, clicks the selector and captures the
+// result (open a dialog, submit an empty form to show errors). Never pass a selector for
+// payment, launch, send or delete buttons. --inventory prints closed-panel leads; omit it on a
+// scoped visual change.
 //
 // Writes <out>/<slug>-<view>-<width>-<scheme>[-<state>].png and <out>/<slug>.checks.json, and
 // prints a Markdown table per route. Exit code 1 when any deterministic check fails.
@@ -31,6 +37,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { createRequire } from "node:module";
 import { homedir, tmpdir } from "node:os";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 const LIMITS = {
   introWords: 25,
@@ -44,22 +51,32 @@ const LIMITS = {
 };
 
 const MAX_TAB_STATES = 8;
+const CLICK_TIMEOUT_MS = 3000;
 const PRODUCT_ACCESS_PATH = "/auth/deferred-features";
 const SIGNED_IN_VIEWS = ["customer", "staff"];
 
-function parseArgs(argv) {
+function splitRouteOption(flag, value) {
+  const separator = value.indexOf("::");
+  if (separator <= 0 || !value.slice(separator + 2).trim()) {
+    throw new Error(`${flag} needs "<route>::<value>", got ${value}`);
+  }
+  return { route: value.slice(0, separator), value: value.slice(separator + 2).trim() };
+}
+
+export function parseArgs(argv) {
   const options = {
     routes: [],
     base: "http://localhost:3000",
     api: "http://localhost:3001",
     login: null,
     out: null,
-    click: null,
+    clicks: [],
     widths: [375, 1440],
     schemes: ["light"],
     axe: "node_modules/axe-core/axe.min.js",
     views: null,
-    tabs: true,
+    tabs: null,
+    inventory: false,
     states: [],
     flows: [],
   };
@@ -67,6 +84,14 @@ function parseArgs(argv) {
     const flag = argv[index];
     if (flag === "--no-tabs") {
       options.tabs = false;
+      continue;
+    }
+    if (flag === "--tabs") {
+      options.tabs = true;
+      continue;
+    }
+    if (flag === "--inventory") {
+      options.inventory = true;
       continue;
     }
     const value = argv[index + 1];
@@ -77,24 +102,53 @@ function parseArgs(argv) {
     else if (flag === "--api") options.api = value;
     else if (flag === "--login") options.login = value;
     else if (flag === "--out") options.out = value;
-    else if (flag === "--click") options.click = value;
+    else if (flag === "--click" || flag === "--click-for") {
+      const selected = flag === "--click-for" ? splitRouteOption(flag, value) : { route: null, value };
+      if (!selected.value.trim()) throw new Error(`${flag} needs a nonempty selector`);
+      options.clicks.push({ route: selected.route, selector: selected.value.trim() });
+    }
     else if (flag === "--widths") options.widths = value.split(",").map(Number);
     else if (flag === "--schemes") options.schemes = value.split(",");
     else if (flag === "--axe") options.axe = value;
     else if (flag === "--views") options.views = value.split(",").map((view) => view.trim());
-    else if (flag === "--state") {
-      const separator = value.indexOf("=");
-      if (separator <= 0) throw new Error(`--state needs "<name>=<css selector>", got ${value}`);
-      options.states.push({ name: value.slice(0, separator).trim(), selector: value.slice(separator + 1).trim() });
-    } else if (flag === "--flow") {
-      const separator = value.indexOf("=");
-      if (separator <= 0) throw new Error(`--flow needs "<name>=<step1> -> <step2>", got ${value}`);
-      const steps = value.slice(separator + 1).split("->").map((step) => step.trim()).filter(Boolean);
-      if (steps.length === 0) throw new Error(`--flow needs at least one step after "=", got ${value}`);
-      options.flows.push({ name: value.slice(0, separator).trim(), steps });
+    else if (flag === "--state" || flag === "--state-for") {
+      const selected = flag === "--state-for" ? splitRouteOption(flag, value) : { route: null, value };
+      const separator = selected.value.indexOf("=");
+      const name = selected.value.slice(0, separator).trim();
+      const selector = selected.value.slice(separator + 1).trim();
+      if (separator <= 0 || !name || !selector) throw new Error(`${flag} needs "<name>=<css selector>", got ${value}`);
+      options.states.push({ route: selected.route, name, selector });
+    } else if (flag === "--flow" || flag === "--flow-for") {
+      const selected = flag === "--flow-for" ? splitRouteOption(flag, value) : { route: null, value };
+      const separator = selected.value.indexOf("=");
+      const name = selected.value.slice(0, separator).trim();
+      if (separator <= 0 || !name) throw new Error(`${flag} needs "<name>=<step1> -> <step2>", got ${value}`);
+      const steps = selected.value.slice(separator + 1).split("->").map((step) => step.trim()).filter(Boolean);
+      if (steps.length === 0) throw new Error(`${flag} needs at least one step after "=", got ${value}`);
+      options.flows.push({ route: selected.route, name, steps });
     } else throw new Error(`Unknown flag ${flag}`);
   }
   if (options.routes.length === 0) throw new Error("Pass at least one --route");
+  for (const [flag, entries] of [
+    ["--state", options.states],
+    ["--flow", options.flows],
+    ["--click", options.clicks],
+  ]) {
+    for (const entry of entries) {
+      if (entry.route === null && options.routes.length > 1) {
+        throw new Error(`${flag} requires a single route; use ${flag}-for "<route>::..." for multiple routes`);
+      }
+      if (entry.route !== null && !options.routes.includes(entry.route)) {
+        throw new Error(`${flag}-for route ${entry.route} does not match a --route`);
+      }
+    }
+  }
+  for (const route of options.routes) {
+    if (options.clicks.filter((entry) => entry.route === null || entry.route === route).length > 1) {
+      throw new Error(`Only one click selector is allowed for route ${route}`);
+    }
+  }
+  if (options.tabs === null) options.tabs = options.inventory;
   if (!options.out) {
     options.out = path.join("docs/ui/review/artifacts", new Date().toISOString().slice(0, 10));
   }
@@ -104,6 +158,15 @@ function parseArgs(argv) {
     if (view !== "public" && !options.login) throw new Error(`View ${view} needs --login`);
   }
   return options;
+}
+
+export function optionsForRoute(options, route) {
+  return {
+    ...options,
+    click: options.clicks.find((entry) => entry.route === null || entry.route === route)?.selector ?? null,
+    states: options.states.filter((entry) => entry.route === null || entry.route === route),
+    flows: options.flows.filter((entry) => entry.route === null || entry.route === route),
+  };
 }
 
 async function loadPlaywright() {
@@ -259,6 +322,27 @@ function measurePage() {
   const formFields = [...document.querySelectorAll("input:not([type='hidden']):not([type='submit']):not([type='button']), select, textarea")]
     .filter(isVisible);
 
+  // Inventory only. Never open a panel or copy field values to discover states.
+  const reviewControls = [];
+  const parents = new Map();
+  for (const el of contentRoot.querySelectorAll("details > summary, [role=tab], [aria-expanded], [aria-haspopup=dialog]")) {
+    if (!isVisible(el) || el.closest("[inert], [aria-hidden=true]")) continue;
+    const details = el.matches("details > summary") ? el.parentElement : null;
+    const kind = details ? "details" : el.matches("[role=tab]") ? "tab"
+      : el.matches("[aria-haspopup=dialog]") ? "dialog trigger" : "disclosure";
+    const label = (el.getAttribute("aria-label") || el.innerText || el.title || "(unlabelled)")
+      .trim().replace(/\s+/g, " ").slice(0, 80);
+    const open = details ? details.open : el.getAttribute(kind === "tab" ? "aria-selected" : "aria-expanded") === "true";
+    const item = { kind, label, open };
+    if (details && !details.name) {
+      const parent = details.parentElement;
+      if (!parents.has(parent)) parents.set(parent, parents.size);
+      item.group = parents.get(parent);
+      item.fields = open && formFields.some((field) => details.contains(field));
+    }
+    reviewControls.push(item);
+  }
+
   const interactiveControlsAboveFold = [
     ...contentRoot.querySelectorAll("button, a, [role='button'], [role='tab'], input:not([type='hidden']), select, textarea"),
   ]
@@ -335,6 +419,7 @@ function measurePage() {
     filledButtonsAboveFold: filledAboveFold.length,
     filledButtonLabels: filledAboveFold.map((element) => (element.textContent ?? "").trim().slice(0, 40)),
     filledButtonsTotal: filled.length,
+    reviewControls,
     visibleFormFields: formFields.length,
     guessedValueFields,
     resultPlaceMissing,
@@ -463,25 +548,46 @@ async function captureState(page, name, axeSource, width, screenshotPath) {
   return { name, screenshot: screenshotPath, metrics, contrast, failures: layoutFailures(metrics, contrast, width) };
 }
 
+async function tabIsUnavailable(tab) {
+  if (await tab.isDisabled().catch(() => false)) return true;
+  if ((await tab.getAttribute("aria-disabled")) === "true") return true;
+  if ((await tab.getAttribute("data-locked")) === "true") return true;
+  return false;
+}
+
 async function captureTabStates(page, axeSource, width, basePath) {
   const tabs = page.locator("main [role='tab']");
   const labels = [];
+  const skipped = [];
   const count = await tabs.count();
   for (let index = 0; index < count; index += 1) {
     const tab = tabs.nth(index);
     if (!(await tab.isVisible()) || (await tab.getAttribute("aria-selected")) === "true") continue;
     const label = ((await tab.innerText()) ?? "").trim().replace(/\s+/g, " ");
-    if (label !== "" && !labels.includes(label)) labels.push(label);
+    if (label === "" || labels.includes(label) || skipped.includes(label)) continue;
+    if (await tabIsUnavailable(tab)) {
+      skipped.push(label);
+      continue;
+    }
+    labels.push(label);
   }
   const states = [];
+  if (skipped.length > 0) {
+    states.push({ name: "tabs", screenshot: null, failures: [], note: `skipped locked or disabled tabs: ${skipped.join("; ")}` });
+  }
   for (const label of labels.slice(0, MAX_TAB_STATES)) {
     const name = `tab ${label}`;
     const target = page.locator("main [role='tab']").filter({ hasText: label }).first();
-    if (!(await target.isVisible().catch(() => false))) {
-      states.push({ name, screenshot: null, failures: [`tab "${label}" disappeared before it could be clicked`] });
+    if (!(await target.isVisible().catch(() => false)) || (await tabIsUnavailable(target))) {
+      states.push({ name, screenshot: null, failures: [], note: `tab "${label}" was unavailable before it could be clicked` });
       continue;
     }
-    await target.click();
+    try {
+      await target.click({ timeout: CLICK_TIMEOUT_MS });
+    } catch (error) {
+      states.push({ name, screenshot: null, failures: [], note: `tab "${label}" was not clicked: ${error.message.split("\n")[0]}` });
+      continue;
+    }
     states.push(await captureState(page, name, axeSource, width, `${basePath}-tab-${textSlug(label)}.png`));
   }
   if (labels.length > MAX_TAB_STATES) {
@@ -506,7 +612,12 @@ async function captureFlowStates(page, options, flow, axeSource, width, basePath
         states.push({ name: stepName, screenshot: null, failures: [`flow step selector not visible: ${step}`] });
         break;
       }
-      await target.click();
+      try {
+        await target.click({ timeout: CLICK_TIMEOUT_MS });
+      } catch (error) {
+        states.push({ name: stepName, screenshot: null, failures: [`flow step click failed: ${step}: ${error.message.split("\n")[0]}`] });
+        break;
+      }
     }
     states.push(await captureState(page, stepName, axeSource, width, `${basePath}-flow-${flowSlug}-step-${stepIndex + 1}.png`));
   }
@@ -576,7 +687,12 @@ async function captureVariant(browser, options, route, view, width, scheme, axeS
       states.push({ name: state.name, screenshot: null, failures: [`selector not visible: ${state.selector}`] });
       continue;
     }
-    await target.click();
+    try {
+      await target.click({ timeout: CLICK_TIMEOUT_MS });
+    } catch (error) {
+      states.push({ name: state.name, screenshot: null, failures: [`selector click failed: ${state.selector}: ${error.message.split("\n")[0]}`] });
+      continue;
+    }
     states.push(await captureState(page, state.name, axeSource, width, `${basePath}-${textSlug(state.name)}.png`));
   }
   for (const flow of options.flows) {
@@ -590,19 +706,61 @@ async function captureVariant(browser, options, route, view, width, scheme, axeS
     route, view, width, scheme, appliedTheme, status: (loaded ?? response)?.status() ?? null, finalUrl, screenshot,
     consoleErrors, failedRequests, metrics, contrast, focus, click, states,
   };
+  snapshot.reviewPrompts = reviewPrompts(snapshot);
   snapshot.failures = evaluateChecks(snapshot, width);
   return snapshot;
 }
 
+// Compare only within one route, width, theme and role. These are leads for the visual
+// reviewer. Semantic markup alone cannot establish scope, intent or a usable layout.
+function reviewPrompts(snapshot) {
+  const prompts = new Set();
+  const seen = new Set();
+  const required = new Map();
+  for (const shot of [snapshot, ...snapshot.states]) {
+    if (!shot.screenshot) continue;
+    const controls = shot.metrics.reviewControls;
+    const tab = controls.filter((c) => c.kind === "tab" && c.open).map((c) => c.label).join(" / ");
+    const prefix = tab ? tab + " / " : "";
+    const groups = new Map();
+    for (const c of controls) {
+      if (c.kind === "dialog trigger") {
+        prompts.add(prefix + "Verify dialog and return — " + c.label);
+        continue;
+      }
+      const title = (c.kind === "tab" ? "" : prefix) + c.kind + " " + c.label;
+      const key = JSON.stringify([title, c.group]);
+      required.set(key, "No open capture — " + title);
+      if (c.open) seen.add(key);
+      if (c.group === undefined) continue;
+      if (!groups.has(c.group)) groups.set(c.group, []);
+      groups.get(c.group).push(c);
+    }
+    for (const [id, panels] of groups) {
+      if (panels.length < 2) continue;
+      const labels = panels.map((c) => c.label);
+      const key = JSON.stringify([tab, id, labels]);
+      required.set(key, prefix + "Check combined view — " + labels.join(" + "));
+      if (panels.every((c) => c.open)) seen.add(key);
+      const opened = panels.filter((c) => c.open);
+      if (opened.some((c) => c.fields) && opened.some((c) => !c.fields)) {
+        prompts.add(prefix + "Inspect separation of reading and editing — " + path.basename(shot.screenshot));
+      }
+    }
+  }
+  for (const [key, message] of required) if (!seen.has(key)) prompts.add(message);
+  return [...prompts];
+}
+
 function markdownTable(results) {
-  const header = "| View | Size | Theme | HTTP | Console errors | Failed requests | H1s | Intro words | Filled buttons (fold) | Form fields | Controls (fold) | Contrast fails | Focus visible | H-scroll | Click ms | States | Result |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|";
+  const header = "| View | Size | Theme | HTTP | Console errors | Failed requests | H1s | Intro words | Filled buttons (fold) | Form fields | Controls (fold) | Contrast fails | Focus visible | H-scroll | Click ms | States | Automated checks only |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|";
   const rows = results.map((item) => [
     item.view, `${item.width}px`, item.appliedTheme ?? item.scheme, item.status, item.consoleErrors.length, item.failedRequests.length,
     item.metrics.h1Count, item.metrics.introWords, item.metrics.filledButtonsAboveFold, item.metrics.visibleFormFields,
     item.metrics.controlsAboveFold, item.contrast.length, item.focus.visible ? "yes" : "no", item.metrics.horizontalScroll ? "yes" : "no",
     item.click.measured ? (item.click.ms ?? "none") : "not measured",
     item.states.filter((state) => state.screenshot).length,
-    item.failures.length === 0 ? "pass" : `FAIL: ${item.failures.join("; ")}`,
+    item.failures.length === 0 ? "checks clear" : `FAIL: ${item.failures.join("; ")}`,
   ].join(" | "));
   return [header, ...rows.map((row) => `| ${row} |`)].join("\n");
 }
@@ -633,11 +791,12 @@ async function main() {
       }
       for (const route of options.routes) {
         const slug = routeSlug(route);
+        const routeOptions = optionsForRoute(options, route);
         for (const width of options.widths) {
           for (const scheme of options.schemes) {
             resultsByRoute.get(route).push(await captureVariant(
               browser,
-              options,
+              routeOptions,
               route,
               view,
               width,
@@ -664,12 +823,23 @@ async function main() {
     writeFileSync(path.join(options.out, `${routeSlug(route)}.checks.json`), `${JSON.stringify(results, null, 2)}\n`);
     if (results.some((item) => item.failures.length > 0)) anyFailure = true;
     console.log(`\n## ${route}\n\n${markdownTable(results)}\n`);
+    console.log("Visual review still required. On a scoped change, review the changed routes and the states that change touched.");
+    if (options.inventory) {
+      console.log("Closed-panel leads for a whole-page inventory:");
+      for (const item of results) {
+        for (const prompt of item.reviewPrompts) {
+          console.log(`- ${item.view} ${item.width}px ${item.scheme} — ${prompt}`);
+        }
+      }
+    }
   }
   if (skippedViews.length > 0) console.log(`Skipped views: ${skippedViews.join("; ")}`);
   process.exitCode = anyFailure ? 1 : 0;
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exitCode = 2;
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  main().catch((error) => {
+    console.error(error);
+    process.exitCode = 2;
+  });
+}
